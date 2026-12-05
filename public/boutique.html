@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#4A1626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<title>Boutique — Leghzala Bijoux</title>
+<meta name="description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leghzala Bijoux">
+<meta property="og:title" content="Boutique — Leghzala Bijoux">
+<meta property="og:description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head fade"><span class="label" data-i="shop_l"></span><h1 data-i="shop_t" style="font-size:clamp(40px,6vw,72px)"></h1></div>
+  <div class="filters fade">
+    <div class="chips" id="chips" role="group"></div>
+    <div class="tools-r">
+      <select class="search" id="mat" aria-label="Matière" hidden></select>
+      <select class="search" id="sort" aria-label="Tri"></select>
+      <input class="search" id="q" type="search" data-ph="search" aria-label="Recherche">
+    </div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid3" id="list" style="padding-bottom:clamp(80px,10vw,130px)"></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+LGZ.pages.shop = async () => {
+  const { $, t, L, esc, api, productCard, reveal, mark } = LGZ;
+  const params = new URLSearchParams(location.search);
+  let cat = params.get('cat') || '', q = params.get('q') || '', mat = params.get('mat') || '', sort = params.get('sort') || 'new';
+  const skeleton = () => Array.from({ length: 6 }, () => '<div class="card sk"><div class="ph"></div><div class="meta"><div style="width:100%"><div class="sk-l" style="width:70%"></div><div class="sk-l" style="width:40%"></div></div></div></div>').join('');
+  $('#list').innerHTML = skeleton();
+  const { categories = [], materials = [] } = await LGZ.site().catch(() => ({}));
+  const ms = $('#mat');
+  if (materials.length) {
+    ms.innerHTML = `<option value="">${esc(t('all_mats'))}</option>` + materials.map((m) => `<option value="${esc(m.id)}">${esc(L(m, 'name'))}</option>`).join('');
+    ms.value = materials.some((m) => m.id === mat) ? mat : ''; mat = ms.value; ms.hidden = false;
+    ms.onchange = () => { mat = ms.value; load(); };
+  }
+  const so = $('#sort');
+  so.innerHTML = [['new', 'sort_new'], ['asc', 'sort_asc'], ['desc', 'sort_desc'], ['name', 'sort_name']].map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join('');
+  so.value = ['new', 'asc', 'desc', 'name'].includes(sort) ? sort : 'new';
+  so.onchange = () => { sort = so.value; render(); };
+  $('#q').value = q;
+  const chips = () => {
+    $('#chips').innerHTML = [['', t('all')], ...categories.map((c) => [c.slug, L(c, 'name')])]
+      .map(([s, n]) => `<button class="chip ${s === cat ? 'active' : ''}" data-c="${esc(s)}" type="button" aria-pressed="${s === cat}">${esc(n)}</button>`).join('');
+    const a = $('#chips .active'); if (a) a.scrollIntoView({ inline: 'center', block: 'nearest' });
+  };
+  let list = [];
+  function render() {
+    const u = new URLSearchParams(); if (cat) u.set('cat', cat); if (mat) u.set('mat', mat); if (q) u.set('q', q); if (sort !== 'new') u.set('sort', sort);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+    const name = (p) => L(p, 'name');
+    const sorted = list.slice().sort((a, b) =>
+      sort === 'asc' ? a.price - b.price : sort === 'desc' ? b.price - a.price :
+      sort === 'name' ? name(a).localeCompare(name(b), LGZ.lang()) : (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || (a.stock <= 0) - (b.stock <= 0));
+    const filtered = cat || q || mat;
+    $('#count').textContent = list.length ? t('pieces', list.length) : '';
+    $('#list').innerHTML = sorted.length ? sorted.map(productCard).join('')
+      : `<div class="empty">${mark()}<p>${esc(filtered ? t('shop_none') : t('shop_empty'))}</p>${filtered ? `<button class="btn btn-line" id="reset" type="button">${esc(t('reset'))}</button>` : ''}</div>`;
+    const r = $('#reset'); if (r) r.onclick = () => { cat = ''; q = ''; mat = ''; $('#q').value = ''; ms.value = ''; load(); };
+    reveal();
+    document.querySelectorAll('#list .fade').forEach((e) => e.classList.add('in'));
+  }
+  async function load() {
+    chips();
+    const qs = new URLSearchParams(); if (cat) qs.set('category', cat); if (mat) qs.set('material', mat); if (q) qs.set('q', q);
+    try { list = await api('/api/products?' + qs); } catch { list = []; }
+    render();
+  }
+  $('#chips').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; load(); } };
+  let tm; $('#q').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { q = e.target.value.trim(); load(); }, 250); };
+  await load();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Déploiement sur Render (plan gratuit) : New → Blueprint → choisir ce dépôt GitHub.
+# Render demande ensuite les valeurs marquées « sync: false ». Ne les écrivez jamais dans ce fichier.
+services:
+  - type: web
+    name: leghzala-bijoux
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: ADMIN_PATH
+        sync: false
+      - key: SITE_URL
+        sync: false

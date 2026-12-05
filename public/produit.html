@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#4A1626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<title>Leghzala Bijoux</title>
+<meta name="description" content="Leghzala Bijoux, bijouterie marocaine.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leghzala Bijoux">
+<meta property="og:title" content="Leghzala Bijoux">
+<meta property="og:description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="product">
+<div id="site-header"></div>
+<main class="wrap" id="pmain"></main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+LGZ.pages.product = async () => {
+  const { $, t, L, esc, api, money, icon, mark, productCard, reveal, cart, toast, openCart, WA_PATH } = LGZ;
+  const id = new URLSearchParams(location.search).get('id') || '';
+  let data;
+  try { if (!id) throw 0; data = await api('/api/products/' + encodeURIComponent(id)); if (!data || !data.product) throw 0; } catch {
+    $('#pmain').innerHTML = `<div class="success">${mark()}<h2>${t('p_missing')}</h2><div class="actions"><a class="btn btn-main" href="/boutique.html">${t('back_shop')}</a></div></div>`;
+    return;
+  }
+  const { settings = {} } = await LGZ.site().catch(() => ({}));
+  const p = data.product, imgs = p.images || [], name = L(p, 'name');
+  LGZ.PROD[p.id] = p;
+  document.title = `${name} — Leghzala Bijoux`;
+  const desc = L(p, 'description');
+  const md = document.querySelector('meta[name=description]'); if (md && desc) md.content = desc.slice(0, 160);
+  const catName = p.category ? L(p.category, 'name') : '';
+  const wa = (settings.whatsapp || '').replace(/\D/g, '');
+  const ok = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const slides = imgs.length
+    ? imgs.map((u, i) => `<div><img src="${esc(u)}" alt="${esc(name)} — ${esc(t('photo', i + 1, imgs.length))}" ${i ? 'loading="lazy"' : ''}></div>`).join('')
+    : `<div>${icon(p.category && LGZ.iconFor(p.category.id))}</div>`;
+  const price = `${p.comparePrice > p.price ? `<del>${money(p.comparePrice)}</del>` : ''}${money(p.price)}`;
+  $('#pmain').innerHTML = `
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/boutique.html">${t('nav_shop')}</a>${p.category ? ` / <a href="/boutique.html?cat=${encodeURIComponent(p.category.slug)}">${esc(catName)}</a>` : ''}</nav>
+    <div class="product">
+      <div class="fade">
+        <div class="gallery-main" id="gmain"><div class="gal-track" id="track" tabindex="0" aria-label="Photos">${slides}</div>
+          ${imgs.length > 1 ? `<div class="dots" aria-hidden="true">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>
+        ${imgs.length > 1 ? `<div class="thumbs" id="thumbs">${imgs.map((u, i) => `<button type="button" class="${i ? '' : 'active'}" data-i="${i}" aria-label="${esc(t('photo', i + 1, imgs.length))}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="pinfo fade">
+        ${p.isNew ? `<span class="label">${t('is_new')}</span>` : catName ? `<span class="label">${esc(catName)}</span>` : ''}
+        <h1 style="font-size:clamp(34px,4.4vw,54px)">${esc(name)}</h1>
+        <span class="price">${price}</span>
+        ${p.stock > 0 && p.stock <= 3 ? `<p class="low">${esc(t('low_stock', p.stock))}</p>` : ''}
+        ${desc ? `<p class="desc">${esc(desc).replace(/\n/g, '<br>')}</p>` : ''}
+        ${p.stock > 0 ? `
+        <div class="buy" id="buy">
+          <div class="qty"><button type="button" id="qm" aria-label="−">−</button><span id="qv" aria-live="polite">1</span><button type="button" id="qp" aria-label="+">+</button></div>
+          <button class="btn btn-main" id="add" type="button">${t('add')}</button>
+        </div>
+        <button class="btn btn-line btn-block" id="buynow" type="button">${t('buy_now')}</button>` : `<button class="btn btn-main btn-block" disabled>${t('out')}</button>`}
+        <ul class="reassure">${t('reassure').map((x) => `<li>${ok}${esc(x)}</li>`).join('')}</ul>
+        ${wa ? `<a class="ask-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(t('wa_product', name, location.href))}"><svg viewBox="0 0 24 24"><path d="${WA_PATH}"/></svg>${esc(t('ask_wa'))}</a>` : ''}
+        <div class="specs">
+          ${(p.materialsInfo || []).length || p.material ? `<div><span>${t('material')}</span><span class="mats">${(p.materialsInfo || []).map((m) => `<a class="mat" href="/boutique.html?mat=${encodeURIComponent(m.id)}">${esc(L(m, 'name'))}</a>`).join('')}${p.material ? `<em>${esc(p.material)}</em>` : ''}</span></div>` : ''}
+          ${catName ? `<div><span>${t('category')}</span><span>${esc(catName)}</span></div>` : ''}
+          <div><span>${t('availability')}</span><span>${p.stock > 0 ? t('in_stock') : t('out')}</span></div>
+        </div>
+      </div>
+    </div>
+    ${data.related.length ? `<section style="padding-bottom:clamp(80px,10vw,120px)"><div class="head"><h2>${t('related')}</h2></div><div class="grid3">${data.related.slice(0, 3).map(productCard).join('')}</div></section>` : ''}
+    ${p.stock > 0 ? `<div class="buybar" id="buybar" aria-hidden="true"><div><b>${esc(name)}</b><span>${money(p.price)}</span></div><button class="btn btn-main" id="add2" type="button" tabindex="-1">${t('add_short')}</button></div>` : ''}`;
+
+  // Galerie : glisser au doigt, points et miniatures synchronisés
+  const track = $('#track'), slidesEl = [...track.children];
+  const setActive = (i) => {
+    document.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    document.querySelectorAll('#thumbs button').forEach((b, k) => b.classList.toggle('active', k === i));
+  };
+  if (slidesEl.length > 1 && 'IntersectionObserver' in window) {
+    const gio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(slidesEl.indexOf(e.target)); }), { root: track, threshold: 0.6 });
+    slidesEl.forEach((el) => gio.observe(el));
+  }
+  const th = $('#thumbs');
+  if (th) th.onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) track.scrollTo({ left: slidesEl[+b.dataset.i].offsetLeft - slidesEl[0].offsetLeft, behavior: 'smooth' }); };
+
+  if (p.stock > 0) {
+    let n = 1; const max = Math.min(20, p.stock);
+    const set = (v) => { n = Math.max(1, Math.min(max, v)); $('#qv').textContent = n; $('#qm').disabled = n <= 1; $('#qp').disabled = n >= max; };
+    set(1);
+    $('#qm').onclick = () => set(n - 1); $('#qp').onclick = () => set(n + 1);
+    const add = () => { cart.add(p, n); toast(t('added'), { label: t('view_cart'), fn: openCart }); };
+    $('#add').onclick = add;
+    $('#add2').onclick = add;
+    $('#buynow').onclick = () => { cart.add(p, n); location.href = '/commande.html'; };
+    // Barre d'achat fixe sur téléphone quand le bouton principal n'est plus visible
+    const bar = $('#buybar');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+        bar.classList.toggle('show', show); document.body.classList.toggle('has-buybar', show);
+        bar.setAttribute('aria-hidden', !show); $('#add2').tabIndex = show ? 0 : -1;
+      }).observe($('#buy'));
+    }
+  }
+  reveal();
+};
+</script>
+</body>
+</html>

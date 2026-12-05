@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#4A1626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<title>Commande — Leghzala Bijoux</title>
+<meta name="description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leghzala Bijoux">
+<meta property="og:title" content="Commande — Leghzala Bijoux">
+<meta property="og:description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main class="wrap" id="cmain"></main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+LGZ.pages.checkout = async () => {
+  const { $, t, L, esc, api, money, mark, cart, shippingFor, shipLabel, reveal, openCart, WA_PATH } = LGZ;
+  const main = $('#cmain');
+  if (main.dataset.done) return; // commande déjà envoyée : on garde l'écran de remerciement
+  const lines = cart.get();
+  if (!lines.length) {
+    main.innerHTML = `<div class="success fade">${mark()}<h2>${t('cart_empty')}</h2><div class="actions"><a class="btn btn-main" href="/boutique.html">${t('continue')}</a></div></div>`;
+    return reveal();
+  }
+  const { settings = {} } = await LGZ.site().catch(() => ({}));
+  const sub = cart.subtotal(), ship = shippingFor(sub, settings);
+  // Les coordonnées sont gardées sur cet appareil pour la prochaine commande
+  const KEY = 'lgz_customer';
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  const v = (k) => esc(saved[k] || '');
+  const CITIES = ['Casablanca', 'Rabat', 'Salé', 'Témara', 'Kénitra', 'Mohammédia', 'El Jadida', 'Settat', 'Berrechid', 'Marrakech', 'Safi', 'Essaouira', 'Agadir', 'Tiznit', 'Guelmim', 'Laâyoune', 'Dakhla', 'Fès', 'Meknès', 'Ifrane', 'Taza', 'Tanger', 'Tétouan', 'Larache', 'Al Hoceïma', 'Oujda', 'Nador', 'Béni Mellal', 'Khouribga', 'Ouarzazate', 'Errachidia'];
+  const field = (name, label, attrs = '', full = false) => `<label class="field${full ? ' full' : ''}"><span>${label}</span><input name="${name}" value="${v(name)}" ${attrs}><small class="ferr" id="e-${name}"></small></label>`;
+  main.innerHTML = `
+    <div class="page-head fade"><span class="label">${t('co_l')}</span><h1 style="font-size:clamp(38px,5.4vw,64px)">${t('co_t')}</h1></div>
+    <div class="checkout">
+      <form id="co" class="fade" novalidate>
+        <div class="form-grid">
+          ${field('name', t('co_name') + ' *', 'required autocomplete="name" maxlength="100" aria-describedby="e-name"')}
+          ${field('phone', t('co_phone') + ' *', 'type="tel" inputmode="tel" required autocomplete="tel" maxlength="20" dir="ltr" placeholder="06 12 34 56 78" aria-describedby="e-phone"')}
+          ${field('city', t('co_city') + ' *', 'required autocomplete="address-level2" maxlength="80" list="cities" aria-describedby="e-city"')}
+          ${field('email', t('co_email'), 'type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr" aria-describedby="e-email"')}
+          ${field('address', t('co_addr') + ' *', 'required autocomplete="street-address" maxlength="200" aria-describedby="e-address"', true)}
+          <label class="field full"><span>${t('co_note')}</span><textarea name="note" maxlength="500" style="min-height:90px"></textarea></label>
+        </div>
+        <datalist id="cities">${CITIES.map((c) => `<option value="${c}">`).join('')}</datalist>
+        <div class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#D9A08B" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <div><b style="font-weight:500">${t('co_pay')}</b><div class="muted small">${t('co_pay_s')}</div></div></div>
+        <button class="btn btn-main btn-block" type="submit" style="margin-top:20px">${t('co_send')}</button>
+        <p class="note" id="cnote" aria-live="polite" style="margin-top:10px"></p>
+      </form>
+      <aside class="summary fade">
+        <h3>${t('co_sum')}</h3>
+        ${lines.map((l) => `<div class="sum-line"><div class="thumb">${l.image ? `<img src="${esc(l.image)}" alt="">` : mark()}</div><span>${esc(L(l, 'name'))} <span class="muted">× ${l.qty}</span></span><span>${money(l.price * l.qty)}</span></div>`).join('')}
+        <button class="link-btn" id="editcart" type="button">${t('edit_cart')}</button>
+        <hr style="border:0;border-top:1px solid #e6d3ce">
+        <div class="row"><span>${t('subtotal')}</span><span>${money(sub)}</span></div>
+        <div class="row"><span>${t('shipping')}</span><span>${shipLabel(ship)}</span></div>
+        <div class="row total"><span>${t('total')}</span><span>${money(sub + (ship || 0))}</span></div>
+        ${ship === null ? `<p class="muted small">${t('ship_note')}</p>` : ''}
+      </aside>
+    </div>`;
+  $('#editcart').onclick = openCart;
+  const f = $('#co');
+  // Vérification champ par champ (au départ du champ et à l'envoi)
+  const norm = (x) => String(x).replace(/[\s.\-()]/g, '');
+  const rules = {
+    name: (x) => (x ? '' : t('req')),
+    phone: (x) => (!x ? t('req') : /^(?:(?:\+|00)212|0)[5-7]\d{8}$/.test(norm(x)) || /^\+\d{8,15}$/.test(norm(x)) ? '' : t('phone_err')),
+    city: (x) => (x ? '' : t('req')),
+    address: (x) => (x ? '' : t('req')),
+    email: (x) => (!x || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x) ? '' : t('email_err')),
+  };
+  const check = (k) => {
+    const el = f.elements[k], msg = rules[k](el.value.trim());
+    el.closest('.field').classList.toggle('invalid', !!msg);
+    el.setAttribute('aria-invalid', !!msg); $('#e-' + k).textContent = msg;
+    return !msg;
+  };
+  Object.keys(rules).forEach((k) => {
+    f.elements[k].addEventListener('blur', () => f.elements[k].value && check(k));
+    f.elements[k].addEventListener('input', () => { if (f.elements[k].closest('.field').classList.contains('invalid')) check(k); });
+  });
+  f.addEventListener('input', () => {
+    const c = {}; ['name', 'phone', 'city', 'address', 'email'].forEach((k) => (c[k] = f.elements[k].value));
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
+  });
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const note = $('#cnote'); note.className = 'note'; note.textContent = '';
+    const bad = Object.keys(rules).filter((k) => !check(k));
+    if (bad.length) { f.elements[bad[0]].focus(); note.textContent = t('co_err'); note.classList.add('err'); return; }
+    const v = Object.fromEntries(new FormData(f).entries());
+    Object.keys(v).forEach((k) => (v[k] = String(v[k]).trim()));
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    try {
+      const items = cart.get();
+      const r = await api('/api/orders', { method: 'POST', body: { customer: v, items: items.map((l) => ({ id: l.id, qty: l.qty })), lang: LGZ.lang() } });
+      main.dataset.done = '1';
+      cart.clear();
+      const wa = (settings.whatsapp || '').replace(/\D/g, '');
+      main.innerHTML = `<div class="success fade in">${mark()}<span class="label">${esc(r.number)}</span><h2>${t('co_ok_t')}</h2>
+        <p class="sub" style="margin:18px auto 0">${esc(t('co_ok_s', r.number))}</p>
+        <div class="recap">${items.map((l) => `<div class="row"><span>${esc(L(l, 'name'))} × ${l.qty}</span><span>${money(l.price * l.qty)}</span></div>`).join('')}
+          <div class="row total"><span>${t('total')}</span><span>${money(r.total)}</span></div></div>
+        <div class="actions">
+          ${wa ? `<a class="btn btn-main" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(t('wa_order', r.number, money(r.total)))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="${WA_PATH}"/></svg>${t('wa_confirm')}</a>` : ''}
+          <a class="btn ${wa ? 'btn-line' : 'btn-main'}" href="/boutique.html">${t('continue')}</a></div></div>`;
+      scrollTo(0, 0);
+    } catch (err) { note.textContent = err.message; note.classList.add('err'); btn.disabled = false; }
+  };
+  reveal();
+};
+// Si le panier change (tiroir) pendant la commande, on met le récapitulatif à jour
+document.addEventListener('lgz:cart', () => { if (document.body.dataset.page === 'checkout') LGZ.pages.checkout(); });
+</script>
+</body>
+</html>

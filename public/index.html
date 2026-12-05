@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#4A1626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<title>Leghzala Bijoux — الغزالة للمجوهرات</title>
+<meta name="description" content="Leghzala Bijoux, bijouterie marocaine. الغزالة للمجوهرات.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leghzala Bijoux">
+<meta property="og:title" content="Leghzala Bijoux — الغزالة للمجوهرات">
+<meta property="og:description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="halo"></div>
+    <div class="wrap" style="position:relative">
+      <svg class="emblem fade" viewBox="0 0 300 300" role="img" aria-label="Leghzala"><use href="#gazelle"/></svg>
+      <div class="fade" style="display:grid;justify-items:center">
+        <span class="logotype" dir="ltr"><b>LEGHZALA</b><i>BIJOUX</i></span>
+        <span class="arname" lang="ar">الغزالة للمجوهرات</span>
+      </div>
+      <h1 class="fade" id="hero-t"></h1>
+      <p class="sub fade" id="hero-s"></p>
+      <div class="actions fade">
+        <a href="#collections" class="btn btn-main" data-i="hero_b1"></a>
+        <a href="#contact" class="btn btn-line wa-link"><span data-i="hero_b2"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="collections">
+    <div class="wrap">
+      <div class="head fade">
+        <div><span class="label" data-i="col_l"></span><h2 data-i="col_t"></h2><p class="sub" id="col-s"></p></div>
+      </div>
+      <div class="grid4 rail" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="band dark" id="nouveautes">
+    <div class="wrap">
+      <div class="head fade">
+        <div><span class="label" data-i="new_l"></span><h2 id="new-t"></h2><p class="sub" id="new-s"></p></div>
+        <a href="/boutique.html" class="btn btn-line" data-i="new_b"></a>
+      </div>
+      <div class="grid3 rail" id="news"></div>
+    </div>
+  </section>
+
+  <section class="band" id="savoir-faire">
+    <div class="wrap">
+      <div class="head fade">
+        <div><span class="label" data-i="craft_l"></span><h2 data-i="craft_t"></h2></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="a-propos">
+    <div class="wrap about">
+      <div class="about-card fade" id="about-card">
+        <svg class="mark on-dark" viewBox="0 0 300 300" aria-hidden="true"><use href="#gazelle"/></svg>
+        <div style="display:grid;justify-items:center">
+          <span class="logotype" dir="ltr"><b>LEGHZALA</b><i>BIJOUX</i></span>
+          <span class="arname" lang="ar" style="margin-top:12px">الغزالة للمجوهرات</span>
+        </div>
+      </div>
+      <div class="fade">
+        <span class="label" data-i="about_l"></span>
+        <h2 data-i="about_t"></h2>
+        <p class="sub" id="about-1"></p>
+        <p class="sub" id="about-2"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="instagram">
+    <div class="wrap">
+      <div class="head fade">
+        <div><span class="label">Instagram</span><h2 data-i="ig_t"></h2><p class="sub" id="ig-handle"></p></div>
+        <a class="btn btn-line" id="ig-btn" data-i="ig_b" hidden></a>
+      </div>
+      <div class="insta fade" id="insta"></div>
+    </div>
+  </section>
+
+  <section class="band dark" id="contact">
+    <div class="wrap contact">
+      <div class="fade">
+        <span class="label" data-i="ct_l"></span>
+        <h2 data-i="ct_t"></h2>
+        <p class="sub" style="margin-top:16px" data-i="ct_s"></p>
+        <div class="info" id="info"></div>
+      </div>
+      <form class="box fade" id="form" novalidate>
+        <h3 data-i="f_t"></h3>
+        <label class="field"><span data-i="f_name"></span><input name="name" required autocomplete="name" maxlength="100"></label>
+        <label class="field"><span data-i="f_phone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label class="field"><span data-i="f_msg"></span><textarea name="message" required maxlength="2000"></textarea></label>
+        <button class="btn btn-main" type="submit" data-i="f_send"></button>
+        <a class="btn btn-line wa-link" id="form-wa" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path id="wa-p"/></svg><span data-i="f_wa"></span></a>
+        <p class="note" id="note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+LGZ.pages.home = async () => {
+  const { $, t, L, esc, icon, mark, productCard, reveal, api, WA_PATH } = LGZ;
+  let data;
+  try { data = await LGZ.site(); } catch { data = { settings: {}, categories: [], news: [] }; }
+  const s = data.settings || {};
+
+  $('#hero-t').textContent = L(s, 'heroTitle');
+  $('#hero-s').textContent = L(s, 'heroText');
+
+  // Collections : photo si ajoutée dans l'admin, sinon pictogramme au trait.
+  const withPhoto = data.categories.some((c) => c.image);
+  $('#col-s').textContent = withPhoto ? '' : t('col_s');
+  $('#cats').style.setProperty('--n', Math.min(5, Math.max(1, data.categories.length)));
+  $('#cats').innerHTML = data.categories.map((c) => `
+    <a class="card fade" href="/boutique.html?cat=${encodeURIComponent(c.slug)}">
+      <div class="ph">${c.image ? `<img src="${esc(c.image)}" alt="${esc(L(c, 'name'))}" loading="lazy">` : icon(c.icon)}</div>
+      <div class="meta"><div><h3>${esc(L(c, 'name'))}</h3><p>${esc(L(c, 'subtitle') || (c.image ? '' : t('photos_soon')))}</p></div></div></a>`).join('');
+
+  // Nouveautés : produits « Nouveauté » de l'admin, sinon cartes provisoires.
+  if (data.news.length) {
+    $('#new-t').textContent = t('new_l') + '.';
+    $('#new-s').textContent = t('new_s2');
+    $('#news').innerHTML = data.news.map(productCard).join('');
+  } else {
+    $('#new-t').textContent = t('new_t');
+    $('#new-s').textContent = t('new_s');
+    $('#news').innerHTML = [1, 2, 3].map(() => `
+      <div class="card fade"><div class="ph">${mark('on-dark')}</div>
+      <div class="meta"><div><span class="pill">${esc(t('soon'))}</span><h3>${esc(t('news_ph'))}</h3><p>${esc(t('news_ph2'))}</p></div></div></div>`).join('');
+  }
+
+  $('#steps').innerHTML = (s.craftSteps || []).map((st) => `<div class="step fade"><h3>${esc(L(st, 'title'))}</h3><p>${esc(L(st, 'text'))}</p></div>`).join('');
+
+  $('#about-1').textContent = L(s, 'aboutText1');
+  $('#about-2').textContent = L(s, 'aboutText2');
+  const card = $('#about-card');
+  if (s.aboutImage) { card.classList.add('has-img'); card.style.backgroundImage = `url("${encodeURI(s.aboutImage)}")`; card.innerHTML = ''; }
+
+  // Instagram : galerie de l'admin, sinon tuiles avec le symbole.
+  const gal = s.gallery || [];
+  const tile = (inner) => (s.instagram ? `<a href="${esc(s.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${inner}</a>` : `<div>${inner}</div>`);
+  $('#insta').innerHTML = gal.length
+    ? gal.slice(0, 6).map((u) => tile(`<img src="${esc(u)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`)).join('')
+    : Array.from({ length: 6 }, () => tile(mark())).join('');
+  $('#ig-handle').textContent = s.igHandle || (s.instagram ? '' : t('ig_soon'));
+  const ig = $('#ig-btn');
+  if (s.instagram) { ig.href = s.instagram; ig.target = '_blank'; ig.rel = 'noopener'; ig.hidden = false; } else ig.hidden = true;
+
+  const val = (v) => (v ? esc(v) : esc(t('tbc')));
+  const wa = (s.whatsapp || '').replace(/\D/g, '');
+  $('#info').innerHTML = `
+    <div><span>WhatsApp</span><span>${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">+${esc(wa)}</a>` : val('')}</span></div>
+    <div><span>${t('ct_phone')}</span><span dir="ltr">${s.phone ? `<a href="tel:${esc(s.phone)}">${esc(s.phone)}</a>` : val('')}</span></div>
+    <div><span>${t('ct_addr')}</span><span>${val(L(s, 'address'))}</span></div>
+    <div><span>${t('ct_hours')}</span><span>${val(L(s, 'hours'))}</span></div>
+    <div><span>E-mail</span><span>${s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : val('')}</span></div>`;
+  $('#wa-p').setAttribute('d', WA_PATH);
+  $('#form-wa').hidden = !wa;
+
+  const form = $('#form');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const note = $('#note'), name = form.name.value.trim(), message = form.message.value.trim();
+    note.className = 'note';
+    if (!name || !message) { note.textContent = t('f_err'); note.classList.add('err'); return; }
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    try {
+      await api('/api/messages', { method: 'POST', body: { name, phone: form.phone.value.trim(), message } });
+      form.reset(); note.textContent = t('f_ok');
+    } catch (err) { note.textContent = err.message; note.classList.add('err'); }
+    btn.disabled = false;
+  };
+  reveal();
+};
+</script>
+</body>
+</html>
