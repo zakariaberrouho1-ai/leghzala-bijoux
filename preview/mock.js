@@ -1,7 +1,7 @@
 // Mode aperçu : simule l'API du serveur dans le navigateur (données dans localStorage).
 // Le site et l'admin partagent ces données : ce qui est ajouté dans l'admin apparaît sur le site.
 (function () {
-  const KEY = 'lgz_demo_db_v3';
+  const KEY = 'lgz_demo_db_v4';
   const seed = window.LGZ_SEED;
   let db;
   try { db = JSON.parse(localStorage.getItem(KEY)) || null; } catch { db = null; }

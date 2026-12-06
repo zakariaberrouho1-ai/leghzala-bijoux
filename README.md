@@ -60,7 +60,7 @@ Dans l'admin :
 
 - **Produits** : nom et description en français + arabe, prix, ancien prix (promo), stock, photos, case « Nouveautés ».
 - **Matières** : liste des matières (or 18 carats, argent 925, plaqué or, perles…, en français + arabe). Dans chaque produit, on choisit une ou plusieurs matières en un clic, ou on en crée une nouvelle directement. Sur le site : affichées sur la fiche produit + filtre « Matière » dans la boutique.
-- **Catégories** : Bagues, Colliers, Bracelets, Boucles d'oreilles (nom FR/AR, photo facultative — sinon pictogramme).
+- **Catégories** : Bagues, Colliers, Bracelets, Boucles d'oreilles, Montres (nom FR/AR, photo facultative — sinon pictogramme).
 - **Commandes** : paiement à la livraison, changement de statut, bouton WhatsApp vers la cliente, export CSV.
 - **Messages** : messages du formulaire de contact.
 - **Contenu du site** : annonce, titre d'accueil, étapes du savoir-faire, À propos, galerie Instagram (FR + AR).

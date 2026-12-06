@@ -133,7 +133,8 @@ LGZ.pages.home = async () => {
   // Collections : photo si ajoutée dans l'admin, sinon pictogramme au trait.
   const withPhoto = data.categories.some((c) => c.image);
   $('#col-s').textContent = withPhoto ? '' : t('col_s');
-  $('#cats').style.setProperty('--n', Math.min(5, Math.max(1, data.categories.length)));
+  const nc = data.categories.length; // 6 collections → 3 × 2, 7 ou 8 → 4 par ligne
+  $('#cats').style.setProperty('--n', nc <= 5 ? Math.max(1, nc) : nc % 3 === 0 ? 3 : 4);
   $('#cats').innerHTML = data.categories.map((c) => `
     <a class="card fade" href="/boutique.html?cat=${encodeURIComponent(c.slug)}">
       <div class="ph">${c.image ? `<img src="${esc(c.image)}" alt="${esc(L(c, 'name'))}" loading="lazy">` : icon(c.icon)}</div>

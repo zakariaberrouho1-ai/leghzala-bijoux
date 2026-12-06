@@ -14,9 +14,11 @@ module.exports = function seedDemo() {
     'c-colliers': ['Pendentifs & superpositions', 'قلائد ومعلّقات'],
     'c-bracelets': ['Joncs & chaînes fines', 'أساور صلبة وسلاسل رقيقة'],
     'c-boucles': ['Créoles & puces', 'حلقات وأقراط صغيرة'],
+    'c-montres': ['Classiques & bijoux', 'كلاسيكية ومجوهرة'],
   };
-  db.categories.forEach((c) => { c.image = I(photos[c.id]); [c.subtitle, c.subtitleAr] = subs[c.id]; });
+  db.categories.forEach((c) => { if (photos[c.id]) c.image = I(photos[c.id]); if (subs[c.id]) [c.subtitle, c.subtitleAr] = subs[c.id]; });
   db.categories.push({ id: 'c-parures', name: 'Parures', nameAr: 'أطقم', slug: 'parures', subtitle: 'Ensembles assortis', subtitleAr: 'مجموعات متناسقة', image: I('cat-parures'), icon: '', order: 5 });
+  db.categories.find((c) => c.id === 'c-montres').order = 6;
 
   // ---- Produits ----
   const P = (id, name, nameAr, categoryId, price, imgs, material, description, descriptionAr, extra = {}) => ({
@@ -50,6 +52,13 @@ module.exports = function seedDemo() {
       'Colliers superposés et créoles assortis : la parure signature.', 'قلائد متعددة وأقراط متناسقة: الطقم المميز.', { isNew: true, comparePrice: 980 }),
     P('parure-perles', 'Parure Perles', 'طقم اللؤلؤ', 'c-parures', 490, ['parure-perles', 'bracelet-perle-2'], 'Argent 925 doré, perles d’eau douce',
       'Bracelet et puces en perles d’eau douce, coffret inclus.', 'سوار وأقراط من لؤلؤ المياه العذبة، مع علبة.'),
+    // Montres : pas encore de photos (ajoutez-les depuis l'admin)
+    P('montre-classique', 'Montre Classique', 'ساعة كلاسيكية', 'c-montres', 690, [], 'Acier, bracelet cuir',
+      'Un cadran épuré et un bracelet en cuir, pour tous les jours.', 'ميناء بسيط وسوار جلدي، لكل يوم.'),
+    P('montre-milanaise', 'Montre Milanaise', 'ساعة بسوار شبكي', 'c-montres', 790, [], 'Acier doré',
+      'Bracelet maille milanaise réglable, boîtier fin.', 'سوار شبكي قابل للتعديل وعلبة رقيقة.', { isNew: true }),
+    P('montre-bijou', 'Montre Bijou', 'ساعة مجوهرة', 'c-montres', 950, [], 'Plaqué or, zircons',
+      'Un petit cadran serti, entre montre et bracelet.', 'ميناء صغير مرصع، بين الساعة والسوار.', { stock: 3, comparePrice: 1090 }),
   ];
 
   // Matières de chaque produit (+ précision libre)
@@ -61,6 +70,8 @@ module.exports = function seedDemo() {
     'bracelet-fin': [['m-argent925'], ''], 'creoles-dome': [['m-laiton'], 'Fermoir à charnière'],
     'puces-perles': [['m-argent925', 'm-perle'], ''], 'parure-gazelle': [['m-vermeil'], 'Colliers + créoles'],
     'parure-perles': [['m-vermeil', 'm-perle'], 'Bracelet + puces'],
+    'montre-classique': [['m-acier', 'm-cuir'], 'Cadran 36 mm'], 'montre-milanaise': [['m-acier'], 'Maille milanaise'],
+    'montre-bijou': [['m-plaque-or', 'm-zircon'], 'Cadran 22 mm'],
   };
   db.products.forEach((p) => { [p.materials, p.material] = M[p.id] || [[], p.material]; });
 

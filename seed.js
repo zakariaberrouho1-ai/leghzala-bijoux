@@ -44,6 +44,7 @@ module.exports = function seed() {
       { id: 'c-colliers', name: 'Colliers', nameAr: 'قلادات', slug: 'colliers', subtitle: '', subtitleAr: '', image: '', icon: 'necklace', order: 2 },
       { id: 'c-bracelets', name: 'Bracelets', nameAr: 'أساور', slug: 'bracelets', subtitle: '', subtitleAr: '', image: '', icon: 'bracelet', order: 3 },
       { id: 'c-boucles', name: 'Boucles d’oreilles', nameAr: 'أقراط', slug: 'boucles-doreilles', subtitle: '', subtitleAr: '', image: '', icon: 'earrings', order: 4 },
+      { id: 'c-montres', name: 'Montres', nameAr: 'ساعات', slug: 'montres', subtitle: '', subtitleAr: '', image: '', icon: 'watch', order: 5 },
     ],
     // Matières proposées dans l'admin (modifiables depuis « Matières »)
     materials: [
@@ -56,6 +57,7 @@ module.exports = function seed() {
       { id: 'm-perle', name: 'Perles d’eau douce', nameAr: 'لؤلؤ المياه العذبة', order: 7 },
       { id: 'm-pierres', name: 'Pierres naturelles', nameAr: 'أحجار طبيعية', order: 8 },
       { id: 'm-zircon', name: 'Zircon', nameAr: 'زركون', order: 9 },
+      { id: 'm-cuir', name: 'Cuir', nameAr: 'جلد', order: 10 },
     ],
     products: [],
     stores: [],
