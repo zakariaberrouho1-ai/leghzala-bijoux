@@ -8,7 +8,7 @@ module.exports = function seedDemo() {
   const db = base();
 
   // ---- Catégories : photos + une nouvelle collection « Parures » ----
-  const photos = { 'c-bagues': 'cat-bagues', 'c-colliers': 'cat-colliers', 'c-bracelets': 'cat-bracelets', 'c-boucles': 'cat-boucles' };
+  const photos = { 'c-bagues': 'cat-bagues', 'c-colliers': 'cat-colliers', 'c-bracelets': 'cat-bracelets', 'c-boucles': 'cat-boucles', 'c-montres': 'cat-montres' };
   const subs = {
     'c-bagues': ['Dômes, torsades & fines', 'قبب، مفتولة ورقيقة'],
     'c-colliers': ['Pendentifs & superpositions', 'قلائد ومعلّقات'],
@@ -52,12 +52,11 @@ module.exports = function seedDemo() {
       'Colliers superposés et créoles assortis : la parure signature.', 'قلائد متعددة وأقراط متناسقة: الطقم المميز.', { isNew: true, comparePrice: 980 }),
     P('parure-perles', 'Parure Perles', 'طقم اللؤلؤ', 'c-parures', 490, ['parure-perles', 'bracelet-perle-2'], 'Argent 925 doré, perles d’eau douce',
       'Bracelet et puces en perles d’eau douce, coffret inclus.', 'سوار وأقراط من لؤلؤ المياه العذبة، مع علبة.'),
-    // Montres : pas encore de photos (ajoutez-les depuis l'admin)
-    P('montre-classique', 'Montre Classique', 'ساعة كلاسيكية', 'c-montres', 690, [], 'Acier, bracelet cuir',
+    P('montre-classique', 'Montre Classique', 'ساعة كلاسيكية', 'c-montres', 690, ['montre-classique', 'cat-montres'], 'Acier, bracelet cuir',
       'Un cadran épuré et un bracelet en cuir, pour tous les jours.', 'ميناء بسيط وسوار جلدي، لكل يوم.'),
-    P('montre-milanaise', 'Montre Milanaise', 'ساعة بسوار شبكي', 'c-montres', 790, [], 'Acier doré',
+    P('montre-milanaise', 'Montre Milanaise', 'ساعة بسوار شبكي', 'c-montres', 790, ['montre-milanaise'], 'Acier doré',
       'Bracelet maille milanaise réglable, boîtier fin.', 'سوار شبكي قابل للتعديل وعلبة رقيقة.', { isNew: true }),
-    P('montre-bijou', 'Montre Bijou', 'ساعة مجوهرة', 'c-montres', 950, [], 'Plaqué or, zircons',
+    P('montre-bijou', 'Montre Bijou', 'ساعة مجوهرة', 'c-montres', 950, ['montre-bijou'], 'Plaqué or, zircons',
       'Un petit cadran serti, entre montre et bracelet.', 'ميناء صغير مرصع، بين الساعة والسوار.', { stock: 3, comparePrice: 1090 }),
   ];
 
