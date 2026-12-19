@@ -38,6 +38,16 @@ Lance le site avec 5 collections, 13 produits (dont 6 nouveautés), des commande
 
 Avant la mise en ligne, supprimez `public/img/demo/` et `seed-demo.js` si vous n'en avez plus besoin.
 
+## Travailler en équipe sur un PC (sans hébergement)
+
+1. Installer Node.js (https://nodejs.org) sur le PC qui sert de « serveur ».
+2. Double-cliquer `Demarrer-Leghzala.bat` (Windows) ou `demarrer-leghzala.command` (Mac).
+3. La fenêtre affiche l'adresse « Même Wi-Fi » (ex. `http://192.168.1.20:3000/admin`) :
+   l'équipe l'ouvre depuis son téléphone ou PC connecté au **même Wi-Fi**.
+4. Le PC doit rester allumé et la fenêtre ouverte. Autoriser Node.js si le pare-feu le demande.
+
+Les données restent dans `data/db.json` et les photos dans `public/uploads/` : à sauvegarder régulièrement.
+
 ## Admin
 
 - Utilisateur : `admin`

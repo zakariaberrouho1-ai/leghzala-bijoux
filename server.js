@@ -574,6 +574,9 @@ app.use((req, res) => res.status(404).sendFile(path.join(ROOT, 'public', '404.ht
   app.listen(PORT, () => {
     console.log(`\n  Leghzala Bijoux${DEMO ? ' (DÉMO)' : ''} → http://localhost:${PORT}`);
     console.log(`  Admin            → http://localhost:${PORT}${ADMIN}`);
+    const lan = Object.values(require('os').networkInterfaces()).flat()
+      .filter(n => n && n.family === 'IPv4' && !n.internal).map(n => n.address);
+    for (const ip of lan) console.log(`  Même Wi-Fi       → http://${ip}:${PORT}${ADMIN}`);
     console.log(`  Données          → ${MONGO_URI ? 'MongoDB' : path.relative(ROOT, DB_FILE)} · Photos → ${CLD ? 'Cloudinary' : 'public/uploads'}\n`);
   });
 })();
