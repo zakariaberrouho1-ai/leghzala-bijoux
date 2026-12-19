@@ -488,3 +488,158 @@ body.cart-open{overflow:hidden}
 .sum-line .thumb .mark{width:60%;height:auto}
 .link-btn{background:none;border:0;color:var(--bordeaux);text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:4px;cursor:pointer;font-size:14px;justify-self:start;padding:0}
 .recap{background:var(--flute-s),#fff8f6;--fw:18px;border-radius:var(--r-md);padding:22px 24px;display:grid;gap:10px;margin:30px auto 0;text-align:start;max-width:460px;box-shadow:var(--shadow)}
+
+/* =====================================================================
+   Style « nuit » — collection Montres (montres.html + fiches montres)
+   Fond profond, lumière qui prend la couleur de la montre, titres majuscules.
+   ===================================================================== */
+@property --gl{syntax:'<color>';inherits:true;initial-value:#4A1626}
+body.nuit{--gl:#4A1626;--ink:#F3E9E6;--dim:rgba(243,233,230,.6);--line:rgba(255,255,255,.09);background:#0E0A0C;color:var(--ink);color-scheme:dark;transition:--gl 1.4s ease,opacity .3s ease}
+body.nuit header.top{background:rgba(14,10,12,.55);border-color:var(--line)}
+body.nuit header.top::before{opacity:.08}
+body.nuit header .mark{--horn:#F6EAE6;--facet:#4A1626}
+body.nuit header .logotype b{color:var(--blush)}
+body.nuit nav.menu a:hover,body.nuit nav.menu a.active{color:#fff}
+body.nuit .lang{color:var(--blush)}
+body.nuit .burger span{background:var(--blush)}
+body.nuit .mobile{background:rgba(14,10,12,.96)}
+body.nuit .mobile a{border-color:var(--line)}
+body.nuit footer.foot-wrap{background:#120C0F;border-top:1px solid var(--line)}
+body.nuit .label{color:var(--or)}
+body.nuit .btn-main{background:var(--blush);color:var(--prune);border-color:var(--blush)}
+body.nuit .btn-main:hover{background:#fff;border-color:#fff}
+body.nuit .btn-line{color:var(--blush);border-color:rgba(246,234,230,.3)}
+body.nuit .btn-line:hover{background:rgba(246,234,230,.08);border-color:var(--blush)}
+body.nuit .count{color:var(--dim)}
+body.nuit .chip{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--rose)}
+body.nuit .chip.active{background:var(--blush);color:var(--prune);border-color:var(--blush)}
+body.nuit select.search{background-color:rgba(255,255,255,.04);border-color:var(--line);color:var(--blush)}
+body.nuit select.search option{color:var(--prune)}
+
+/* Vitrine */
+.w-hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 76px);display:grid;align-content:center;padding:28px 0 34px}
+.w-glow{position:absolute;inset:-25% -10%;z-index:-1;pointer-events:none;filter:blur(30px);
+  background:radial-gradient(38% 46% at 56% 46%,color-mix(in srgb,var(--gl) 90%,transparent),transparent 72%),
+    radial-gradient(26% 32% at 14% 84%,color-mix(in srgb,var(--gl) 45%,transparent),transparent 70%),
+    radial-gradient(22% 28% at 92% 12%,color-mix(in srgb,var(--gl) 35%,transparent),transparent 70%);
+  animation:wDrift 20s ease-in-out infinite alternate}
+.w-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 60%,#0E0A0C)}
+@keyframes wDrift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
+.w-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 190px;align-items:center;gap:clamp(18px,3vw,44px)}
+.w-text h1{font-size:clamp(40px,5.4vw,80px);font-weight:500;line-height:.94;letter-spacing:-.035em;text-transform:uppercase;color:#fff}
+html[lang=ar] .w-text h1{line-height:1.2;letter-spacing:0}
+.w-mat{margin-top:18px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+html[lang=ar] .w-mat{letter-spacing:0;font-size:15px}
+.w-price{margin-top:8px;font-size:22px;color:#fff;font-weight:400}
+.w-price del,.wcard del{color:var(--dim);font-size:.75em;margin-inline-end:10px}
+.w-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.w-actions .btn.done{background:var(--or);border-color:var(--or);color:var(--prune)}
+.w-actions .btn svg{width:18px;height:18px}
+.w-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+.w-stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.w-stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);
+  animation:wFloat 7s ease-in-out infinite alternate}
+.w-hero.in .w-stage img{animation:wIn 1s cubic-bezier(.2,.7,.2,1) both,wFloat 7s 1s ease-in-out infinite alternate}
+@keyframes wIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * 70px)) scale(.92) rotate(calc(var(--dir,1) * -7deg))}}
+@keyframes wFloat{to{transform:translateY(-10px) rotate(-1.5deg)}}
+.w-hero.in .w-text>*{animation:wUp .8s cubic-bezier(.2,.7,.2,1) both}
+.w-hero.in .w-text>:nth-child(2){animation-delay:.06s}.w-hero.in .w-text>:nth-child(3){animation-delay:.12s}
+.w-hero.in .w-text>:nth-child(4){animation-delay:.16s}.w-hero.in .w-text>:nth-child(5){animation-delay:.22s}
+@keyframes wUp{from{opacity:0;transform:translateY(18px)}}
+.w-side{display:grid;gap:20px;justify-items:end}
+.w-mini{display:block;width:150px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.14);transition:transform .4s ease}
+.w-mini:hover{transform:translateY(-3px)}
+.w-mini img{width:100%;height:100%;object-fit:cover}
+.w-hero.in .w-mini{animation:wUp .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.w-nav{display:flex;align-items:center;gap:12px}
+.w-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:var(--blush);display:grid;place-items:center;cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.w-arrow:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.w-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .w-arrow svg{transform:scaleX(-1)}
+.w-count{white-space:nowrap;font-size:13px;letter-spacing:.2em;color:var(--dim);font-variant-numeric:tabular-nums}
+.w-progress{height:1px;background:rgba(255,255,255,.12);margin-top:26px;display:flex}
+.w-progress i{display:block;height:100%;width:0;background:var(--or)}
+.w-thumbs{display:flex;gap:10px;margin-top:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.w-thumbs::-webkit-scrollbar{display:none}
+.w-thumb{flex:none;display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim);font-size:13px;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+html[dir=rtl] .w-thumb{padding:6px 6px 6px 18px}
+.w-thumb img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.w-thumb:hover{color:var(--ink)}
+.w-thumb.on{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28);color:#fff}
+.w-empty{display:grid;justify-items:center;text-align:center;gap:14px}
+.w-empty .mark{width:90px;height:90px}
+.w-empty h1{font-size:clamp(36px,5vw,64px);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;color:#fff}
+
+/* Liste */
+.w-list{padding:clamp(56px,8vw,110px) 0 clamp(80px,10vw,130px)}
+.w-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.w-head h2{font-size:clamp(30px,4vw,52px);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;color:#fff}
+html[lang=ar] .w-head h2{letter-spacing:0}
+.w-head .count{margin-top:6px}
+.w-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.w-tools .chips{margin:0}
+.w-grid-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wcard{--c:#4A1626;position:relative;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s ease}
+.wcard:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.2)}
+.wph{position:relative;isolation:isolate;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(58% 58% at 50% 46%,color-mix(in srgb,var(--c) 75%,transparent),transparent 76%);transition:background .8s ease}
+.wph img{width:88%;height:88%;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wcard:hover .wph img{transform:scale(1.05) rotate(-2deg)}
+.wph .mark{width:30%;height:auto;opacity:.8}
+.wph .badge{position:absolute;top:16px;inset-inline-start:16px;z-index:2}
+.wmeta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px 20px 20px;border-top:1px solid var(--line)}
+.wmeta h3{font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+html[lang=ar] .wmeta h3{letter-spacing:0;font-size:17px}
+.wmeta h3 a::after{content:'';position:absolute;inset:0;z-index:1}
+.wmeta p{font-size:13px;color:var(--dim);margin-top:4px}
+.wbuy{display:flex;align-items:center;gap:12px;flex:none}
+.wbuy .price{color:#fff;font-size:15px;white-space:nowrap}
+.w-quick{position:relative;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--blush);color:var(--prune);font-size:22px;font-weight:300;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .3s ease,transform .3s ease}
+.w-quick:hover{background:#fff;transform:scale(1.06)}
+.w-quick.done{background:var(--or)}
+.w-quick svg{width:18px;height:18px}
+.wcard.sold{opacity:.55}
+
+/* Fiche produit d'une montre */
+body.nuit .product{position:relative}
+body.nuit .crumbs,body.nuit .crumbs a{color:var(--dim)}
+body.nuit .crumbs a:hover{color:#fff}
+body.nuit .gallery-main{background:radial-gradient(60% 55% at 50% 45%,color-mix(in srgb,var(--gl) 80%,transparent),transparent 78%),rgba(255,255,255,.03);border:1px solid var(--line)}
+body.nuit .pinfo h1{text-transform:uppercase;font-weight:500;letter-spacing:-.03em;color:#fff}
+html[lang=ar] body.nuit .pinfo h1{letter-spacing:0}
+body.nuit .pinfo .price{color:#fff}
+body.nuit .desc,body.nuit .reassure,body.nuit .specs span:first-child,body.nuit .specs .mats em{color:var(--dim)}
+body.nuit .specs,body.nuit .specs div{border-color:var(--line)}
+body.nuit .specs .mat{background:rgba(255,255,255,.05);border-color:var(--line)}
+body.nuit .qty{background:rgba(255,255,255,.05);border-color:var(--line)}
+body.nuit .thumbs button.active,body.nuit .thumbs button:hover{border-color:var(--or)}
+body.nuit .buybar{background:rgba(20,14,17,.9);border-color:var(--line);color:var(--ink)}
+body.nuit .band .card{background:rgba(255,255,255,.04)}
+
+@media (max-width:980px){
+  .w-grid{grid-template-columns:1fr;gap:6px}
+  .w-stage{order:-1;width:min(100%,520px);margin-inline:auto}
+  .w-side{grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:start}
+  .w-mini{display:none}
+  .w-hero{min-height:0;padding-top:10px}
+  .w-grid-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .w-text h1{font-size:clamp(36px,11vw,52px)}
+  .w-actions .btn{flex:1}
+  .w-side{margin-top:22px}
+  .w-grid-list{gap:12px}
+  .wcard{border-radius:22px}
+  .wmeta{flex-direction:column;align-items:stretch;padding:14px}
+  .wmeta h3{font-size:13px}
+  .wbuy{justify-content:space-between}
+  .w-quick{width:38px;height:38px}
+  .w-head{align-items:stretch}
+  .w-tools{width:100%}
+  .w-tools .chips{width:100%;overflow-x:auto;flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  .w-glow,.w-stage img,.w-hero.in .w-stage img,.w-hero.in .w-text>*,.w-hero.in .w-mini{animation:none}
+}
+body.nuit .gallery-main{isolation:isolate}
+body.nuit .gal-track img{mix-blend-mode:lighten}
+body.nuit .thumbs button{background:#0E0A0C}

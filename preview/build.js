@@ -16,7 +16,7 @@ fs.copyFileSync(path.join(__dirname, 'mock.js'), path.join(OUT, 'mock.js'));
 
 const fixLinks = (s) => s
   .replace(/(["'`(])\/admin(?=["'`])/g, '$1admin.html')
-  .replace(/(["'`(])\/(index|boutique|produit|commande|404)\.html/g, '$1$2.html')
+  .replace(/(["'`(])\/(index|boutique|montres|produit|commande|404)\.html/g, '$1$2.html')
   .replace(/(["'`(])\/(css|js|admin|img)\//g, '$1$2/')
   .replace(/(["'`(])\/favicon\./g, '$1favicon.')
   .replace(/href="\/"/g, 'href="index.html"')

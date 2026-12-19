@@ -2,7 +2,8 @@
 (() => {
   const T = {
     fr: {
-      nav_home: 'Accueil', nav_shop: 'Boutique', nav_col: 'Collections', nav_new: 'Nouveautés', nav_craft: 'Savoir-faire', nav_about: 'À propos', nav_contact: 'Contact',
+      nav_home: 'Accueil', nav_shop: 'Boutique', nav_col: 'Collections', nav_new: 'Nouveautés', nav_craft: 'Savoir-faire', nav_about: 'À propos', nav_contact: 'Contact', nav_watch: 'Montres',
+      w_label: 'Collection Montres', w_title: 'Le temps, en toute élégance.', w_all: 'Toutes les montres', w_view: 'Voir la montre', w_none: 'Les montres arrivent bientôt.', w_prev: 'Montre précédente', w_next: 'Montre suivante', w_count: (n) => n + (n > 1 ? ' montres' : ' montre'),
       hero_b1: 'Découvrir les collections', hero_b2: 'Écrire sur WhatsApp',
       col_l: 'Collections', col_t: 'Nos collections, un même soin.', col_s: 'Les photos de nos pièces arrivent bientôt.',
       photos_soon: 'Photos à venir', pieces: (n) => (n > 1 ? `${n} pièces` : `${n} pièce`),
@@ -39,7 +40,8 @@
       legal: 'Textes et visuels provisoires.', copy: 'Tous droits réservés.', lang: 'العربية', cur: 'DH', error: 'Une erreur est survenue. Réessayez.',
     },
     ar: {
-      nav_home: 'الرئيسية', nav_shop: 'المتجر', nav_col: 'المجموعات', nav_new: 'الجديد', nav_craft: 'الصنعة', nav_about: 'من نحن', nav_contact: 'اتصل بنا',
+      nav_home: 'الرئيسية', nav_shop: 'المتجر', nav_col: 'المجموعات', nav_new: 'الجديد', nav_craft: 'الصنعة', nav_about: 'من نحن', nav_contact: 'اتصل بنا', nav_watch: 'الساعات',
+      w_label: 'مجموعة الساعات', w_title: 'الوقت، بكل أناقة.', w_all: 'كل الساعات', w_view: 'شوفي الساعة', w_none: 'الساعات قادمة قريباً.', w_prev: 'الساعة السابقة', w_next: 'الساعة التالية', w_count: (n) => n + ' ساعة',
       hero_b1: 'اكتشفي المجموعات', hero_b2: 'راسلينا على واتساب',
       col_l: 'المجموعات', col_t: 'مجموعاتنا، وعناية واحدة.', col_s: 'صور قطعنا ستُضاف قريبًا.',
       photos_soon: 'الصور قريبًا', pieces: (n) => `${n} قطعة`,
@@ -147,10 +149,10 @@
   // ---------- Gabarit commun ----------
   const page = document.body.dataset.page || '';
   const NAV = [
-    ['index.html#collections', 'nav_col'], ['boutique.html', 'nav_shop'], ['index.html#nouveautes', 'nav_new'],
+    ['index.html#collections', 'nav_col'], ['boutique.html', 'nav_shop'], ['montres.html', 'nav_watch'], ['index.html#nouveautes', 'nav_new'],
     ['index.html#savoir-faire', 'nav_craft'], ['index.html#a-propos', 'nav_about'], ['index.html#contact', 'nav_contact'],
   ];
-  const navLinks = () => NAV.map(([h, k]) => `<a href="/${h}" class="${k === 'nav_shop' && page === 'shop' ? 'active' : ''}">${t(k)}</a>`).join('');
+  const navLinks = () => NAV.map(([h, k]) => `<a href="/${h}" class="${(k === 'nav_shop' && page === 'shop') || (k === 'nav_watch' && page === 'watches') ? 'active' : ''}">${t(k)}</a>`).join('');
 
   function chrome() {
     document.documentElement.lang = lang;

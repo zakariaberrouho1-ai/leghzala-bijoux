@@ -41,6 +41,11 @@ LGZ.pages.product = async () => {
   const desc = L(p, 'description');
   const md = document.querySelector('meta[name=description]'); if (md && desc) md.content = desc.slice(0, 160);
   const catName = p.category ? L(p.category, 'name') : '';
+  // Les montres ont leur propre ambiance (style « nuit », voir montres.html)
+  if (p.category && p.category.slug === 'montres') {
+    document.body.classList.add('nuit');
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#0E0A0C';
+  }
   const wa = (settings.whatsapp || '').replace(/\D/g, '');
   const ok = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const slides = imgs.length
@@ -48,7 +53,7 @@ LGZ.pages.product = async () => {
     : `<div>${icon(p.category && LGZ.iconFor(p.category.id))}</div>`;
   const price = `${p.comparePrice > p.price ? `<del>${money(p.comparePrice)}</del>` : ''}${money(p.price)}`;
   $('#pmain').innerHTML = `
-    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/boutique.html">${t('nav_shop')}</a>${p.category ? ` / <a href="/boutique.html?cat=${encodeURIComponent(p.category.slug)}">${esc(catName)}</a>` : ''}</nav>
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/boutique.html">${t('nav_shop')}</a>${p.category ? ` / <a href="${p.category.slug === 'montres' ? '/montres.html' : '/boutique.html?cat=' + encodeURIComponent(p.category.slug)}">${esc(catName)}</a>` : ''}</nav>
     <div class="product">
       <div class="fade">
         <div class="gallery-main" id="gmain"><div class="gal-track" id="track" tabindex="0" aria-label="Photos">${slides}</div>

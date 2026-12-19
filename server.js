@@ -534,7 +534,7 @@ const origin = (req) => process.env.SITE_URL || `${req.protocol}://${req.get('ho
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nDisallow: /api/\nSitemap: ${origin(req)}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
   const o = origin(req);
-  const urls = ['/', '/boutique.html', ...db.categories.map((c) => '/boutique.html?cat=' + encodeURIComponent(c.slug)),
+  const urls = ['/', '/boutique.html', '/montres.html', ...db.categories.map((c) => '/boutique.html?cat=' + encodeURIComponent(c.slug)),
     ...db.products.filter((p) => p.active).map((p) => '/produit.html?id=' + encodeURIComponent(p.slug || p.id))];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${(o + u).replace(/&/g, '&amp;')}</loc></url>`).join('\n')}\n</urlset>\n`);
 });

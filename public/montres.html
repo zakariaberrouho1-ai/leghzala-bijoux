@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#0E0A0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<title>Montres — Leghzala Bijoux</title>
+<meta name="description" content="Les montres Leghzala Bijoux. ساعات الغزالة للمجوهرات.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leghzala Bijoux">
+<meta property="og:title" content="Montres — Leghzala Bijoux">
+<meta property="og:description" content="Les montres Leghzala Bijoux. ساعات الغزالة للمجوهرات.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="watches" class="nuit">
+<div id="site-header"></div>
+<main id="main">
+  <!-- Vitrine : une montre à la fois, la lumière prend la couleur de la photo -->
+  <section class="w-hero" id="w-hero" aria-roledescription="carrousel" aria-label="Montres">
+    <div class="w-glow" aria-hidden="true"></div>
+    <div class="wrap w-grid">
+      <div class="w-text">
+        <span class="label" data-i="w_label"></span>
+        <h1 id="w-name"></h1>
+        <p class="w-mat" id="w-mat"></p>
+        <p class="w-price" id="w-price"></p>
+        <div class="w-actions">
+          <button class="btn btn-main" id="w-add" type="button"></button>
+          <a class="btn btn-line" id="w-link" data-i="w_view"></a>
+        </div>
+      </div>
+      <div class="w-stage" id="w-stage"><img id="w-img" alt=""></div>
+      <aside class="w-side">
+        <a class="w-mini" id="w-mini" aria-hidden="true" tabindex="-1"><img id="w-mini-img" alt=""></a>
+        <div class="w-nav">
+          <button class="w-arrow" id="w-prev" type="button"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <span class="w-count" id="w-count" dir="ltr" aria-live="polite"></span>
+          <button class="w-arrow" id="w-next" type="button"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        </div>
+      </aside>
+    </div>
+    <div class="wrap"><div class="w-progress"><i id="w-bar"></i></div></div>
+    <div class="wrap w-thumbs" id="w-thumbs" role="tablist"></div>
+  </section>
+
+  <section class="wrap w-list" id="toutes">
+    <div class="w-head">
+      <div><h2 data-i="w_all"></h2><p class="count" id="w-total"></p></div>
+      <div class="w-tools">
+        <div class="chips" id="w-chips" role="group"></div>
+        <select class="search" id="w-sort" aria-label="Tri"></select>
+      </div>
+    </div>
+    <div class="w-grid-list" id="w-list"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+LGZ.pages.watches = async () => {
+  const { $, t, L, esc, api, money, mark, reveal, PROD, cart, toast, openCart, CHECK } = LGZ;
+  const hero = $('#w-hero');
+  let all = [];
+  try { all = await api('/api/products?category=montres'); } catch {}
+  all = all.filter((p) => (p.images || []).length).concat(all.filter((p) => !(p.images || []).length));
+  $('#w-total').textContent = all.length ? t('w_count', all.length) : '';
+  if (!all.length) {
+    hero.innerHTML = `<div class="wrap w-empty">${mark('on-dark')}<h1>${esc(t('w_title'))}</h1><p class="w-mat">${esc(t('w_none'))}</p></div>`;
+    $('#toutes').hidden = true;
+    return;
+  }
+  all.forEach((p) => { PROD[p.id] = p; });
+
+  // ---- Couleur de lumière tirée de la photo (repli : bordeaux de la marque) ----
+  const colors = {};
+  const tint = (src) => new Promise((res) => {
+    if (!src) return res(null);
+    if (colors[src]) return res(colors[src]);
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = 24;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 24, 24);
+        const d = x.getImageData(0, 0, 24, 24).data; let r = 0, g = 0, b = 0, w = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+          const sat = mx ? (mx - mn) / mx : 0, k = sat * sat * (mx > 40 ? 1 : 0.1);
+          r += d[i] * k; g += d[i + 1] * k; b += d[i + 2] * k; w += k;
+        }
+        if (w < 0.5) return res(null);
+        const f = 255 / Math.max(r / w, g / w, b / w, 1) * 0.62; // couleur vive mais sombre
+        res(colors[src] = `rgb(${Math.round(r / w * f)},${Math.round(g / w * f)},${Math.round(b / w * f)})`);
+      } catch { res(null); }
+    };
+    im.onerror = () => res(null); im.src = src;
+  });
+  const BRAND = '#4A1626';
+  const mats = (p) => (p.materialsInfo || []).map((m) => L(m, 'name')).join(' · ');
+  const url = (p) => '/produit.html?id=' + encodeURIComponent(p.slug || p.id);
+
+  // ---- Vitrine ----
+  const list = all.filter((p) => (p.images || []).length).slice(0, 6);
+  const show = list.length ? list : all.slice(0, 1);
+  let cur = 0, timer = null;
+  const AUTO = 7000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#w-prev').setAttribute('aria-label', t('w_prev')); $('#w-next').setAttribute('aria-label', t('w_next'));
+  $('#w-thumbs').innerHTML = show.map((p, i) => `<button class="w-thumb" type="button" role="tab" data-i="${i}" aria-label="${esc(L(p, 'name'))}">${p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}<span>${esc(L(p, 'name'))}</span></button>`).join('');
+  $('#w-thumbs').hidden = show.length < 2;
+  hero.querySelector('.w-nav').hidden = show.length < 2;
+
+  async function go(i, dir = 1) {
+    cur = (i + show.length) % show.length;
+    const p = show[cur], img = p.images || [];
+    hero.style.setProperty('--dir', dir);
+    hero.classList.remove('in'); void hero.offsetWidth;
+    $('#w-name').textContent = L(p, 'name');
+    $('#w-mat').textContent = mats(p) || (p.category ? L(p.category, 'name') : '');
+    $('#w-price').innerHTML = `${p.comparePrice > p.price ? `<del>${money(p.comparePrice)}</del>` : ''}${money(p.price)}`;
+    const add = $('#w-add');
+    if (p.stock > 0) { add.disabled = false; add.dataset.w = p.id; add.textContent = innerWidth < 600 ? t('add_short') : t('add'); } else { add.disabled = true; delete add.dataset.w; add.textContent = t('out'); }
+    $('#w-link').href = url(p);
+    const im = $('#w-img'); im.alt = L(p, 'name'); im.src = img[0] || '';
+    const mini = $('#w-mini'); mini.hidden = !img[1]; mini.href = url(p); $('#w-mini-img').src = img[1] || '';
+    $('#w-count').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(show.length).padStart(2, '0')}`;
+    document.querySelectorAll('.w-thumb').forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur); });
+    hero.classList.add('in');
+    restart();
+    document.body.style.setProperty('--gl', (await tint(img[0])) || BRAND);
+  }
+  function restart() {
+    clearTimeout(timer); const bar = $('#w-bar');
+    bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth;
+    if (still || show.length < 2 || hero.matches(':hover') || hero.contains(document.activeElement)) return;
+    bar.style.transition = `width ${AUTO}ms linear`; bar.style.width = '100%';
+    timer = setTimeout(() => go(cur + 1), AUTO);
+  }
+  // Ajout au panier (boutons de cette page)
+  document.querySelector('main').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-w]'); if (!b || b.disabled) return;
+    const p = PROD[b.dataset.w]; if (!p) return;
+    cart.add(p, 1);
+    const old = b.innerHTML; b.innerHTML = b.classList.contains('w-quick') ? CHECK : CHECK + t('added'); b.classList.add('done');
+    setTimeout(() => { b.innerHTML = old; b.classList.remove('done'); }, 1400);
+    toast(t('added'), { label: t('view_cart'), fn: openCart });
+  });
+  $('#w-prev').onclick = () => go(cur - 1, -1);
+  $('#w-next').onclick = () => go(cur + 1, 1);
+  $('#w-thumbs').onclick = (e) => { const b = e.target.closest('.w-thumb'); if (b) go(+b.dataset.i, +b.dataset.i < cur ? -1 : 1); };
+  hero.addEventListener('mouseenter', () => { clearTimeout(timer); $('#w-bar').style.transition = 'none'; });
+  hero.addEventListener('mouseleave', restart);
+  hero.addEventListener('focusout', () => setTimeout(restart, 0));
+  hero.addEventListener('keydown', (e) => {
+    const rtl = document.dir === 'rtl';
+    if (e.key === 'ArrowRight') go(cur + (rtl ? -1 : 1));
+    if (e.key === 'ArrowLeft') go(cur + (rtl ? 1 : -1));
+  });
+  let x0 = null;
+  $('#w-stage').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  $('#w-stage').addEventListener('touchend', (e) => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { const fwd = (dx < 0) !== (document.dir === 'rtl'); go(cur + (fwd ? 1 : -1), fwd ? 1 : -1); }
+  });
+  document.addEventListener('visibilitychange', () => (document.hidden ? clearTimeout(timer) : restart()));
+  go(0);
+
+  // ---- Toutes les montres ----
+  const usedMats = [...new Map(all.flatMap((p) => p.materialsInfo || []).map((m) => [m.id, m])).values()];
+  let mat = '', sort = 'new';
+  $('#w-chips').innerHTML = [['', t('all')], ...usedMats.map((m) => [m.id, L(m, 'name')])]
+    .map(([id, n]) => `<button class="chip${id ? '' : ' active'}" type="button" data-m="${esc(id)}" aria-pressed="${!id}">${esc(n)}</button>`).join('');
+  $('#w-chips').hidden = usedMats.length < 2;
+  $('#w-sort').innerHTML = [['new', 'sort_new'], ['asc', 'sort_asc'], ['desc', 'sort_desc']].map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join('');
+  const card = (p) => {
+    const img = p.images || [], name = esc(L(p, 'name'));
+    const badge = p.stock <= 0 ? t('out') : p.isNew ? t('is_new') : p.comparePrice > p.price ? '−' + Math.round((1 - p.price / p.comparePrice) * 100) + '%' : '';
+    return `<article class="wcard fade${p.stock <= 0 ? ' sold' : ''}" data-src="${esc(img[0] || '')}">
+      <div class="wph">${badge ? `<span class="badge">${esc(badge)}</span>` : ''}${img[0] ? `<img src="${esc(img[0])}" alt="${name}" loading="lazy">` : mark('on-dark')}</div>
+      <div class="wmeta"><div><h3><a href="${url(p)}">${name}</a></h3><p>${esc(mats(p))}</p></div>
+        <div class="wbuy"><span class="price">${p.comparePrice > p.price ? `<del>${money(p.comparePrice)}</del>` : ''}${money(p.price)}</span>
+        ${p.stock > 0 ? `<button class="w-quick" type="button" data-w="${esc(p.id)}" aria-label="${esc(t('add'))} : ${name}">+</button>` : ''}</div></div></article>`;
+  };
+  function render() {
+    const rows = all.filter((p) => !mat || (p.materials || []).includes(mat) || (p.materialsInfo || []).some((m) => m.id === mat))
+      .sort((a, b) => (sort === 'asc' ? a.price - b.price : sort === 'desc' ? b.price - a.price : (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || (a.stock <= 0) - (b.stock <= 0)));
+    $('#w-list').innerHTML = rows.map(card).join('');
+    document.querySelectorAll('.wcard').forEach(async (el) => { const c = await tint(el.dataset.src); if (c) el.style.setProperty('--c', c); });
+    reveal(); document.querySelectorAll('#w-list .fade').forEach((e) => e.classList.add('in'));
+  }
+  $('#w-chips').onclick = (e) => {
+    const b = e.target.closest('[data-m]'); if (!b) return; mat = b.dataset.m;
+    document.querySelectorAll('#w-chips .chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', c === b); });
+    render();
+  };
+  $('#w-sort').onchange = (e) => { sort = e.target.value; render(); };
+  render();
+};
+</script>
+</body>
+</html>

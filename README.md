@@ -144,6 +144,14 @@ NODE_ENV=production SITE_URL=https://votre-domaine.ma ADMIN_PATH=votre-adresse-s
 
 ## Expérience client
 
+- **Page Montres** (`montres.html`, style « nuit ») :
+  - Fond sombre, et la lumière prend la couleur de la photo de chaque montre.
+  - Vitrine qui défile : flèches, vignettes, glisser sur mobile, clavier.
+  - Liste filtrable par matière.
+  - Les fiches des montres passent aussi en style sombre.
+  - Elle affiche les produits de la catégorie « Montres » (slug `montres`).
+  - Conseil photo : une montre sur fond noir rend le mieux.
+
 - Ajout rapide au panier depuis les cartes produits, avec une notification « Voir le panier ».
 - Barre « livraison offerte » dans le panier, quand les frais et le seuil sont réglés dans l'admin.
 - Boutique : tri (nouveautés, prix, nom), filtres, compteur et bouton « Réinitialiser ».
