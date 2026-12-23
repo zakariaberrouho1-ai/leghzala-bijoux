@@ -4,31 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Administration — Leghzala Bijoux</title>
+  <title>Administration — Laluna Bijoux</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gazelle" viewBox="0 0 300 300">
-    <path d="M138 200 C104 172 88 132 104 98 C116 72 128 52 114 22" style="stroke:var(--horn)" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <path d="M162 200 C196 172 212 132 196 98 C184 72 172 52 186 22" style="stroke:var(--horn)" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <ellipse cx="104" cy="194" rx="7.5" ry="22" transform="rotate(-60 104 194)" style="fill:var(--horn)"/>
-    <ellipse cx="196" cy="194" rx="7.5" ry="22" transform="rotate(60 196 194)" style="fill:var(--horn)"/>
-    <polygon points="123.96,200 176.04,200 192,216.8 150,267.2 108,216.8" fill="#D9A08B"/>
-    <g style="stroke:var(--facet)" stroke-width="2.52" stroke-linecap="round"><line x1="108" y1="216.8" x2="192" y2="216.8"/><line x1="123.96" y1="200" x2="138.28" y2="216.8"/><line x1="176.04" y1="200" x2="161.72" y2="216.8"/><line x1="138.28" y1="216.8" x2="150" y2="267.2"/><line x1="161.72" y1="216.8" x2="150" y2="267.2"/></g>
-  </symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lune" viewBox="0 0 300 240">
+<path d="M28 14C28 140 86 226 150 226S272 140 272 14C258 128 212 194 150 194S42 128 28 14Z" style="fill:var(--moon,#E2B85C)"/>
+<path d="M232 22l4.2 10.8 10.8 4.2-10.8 4.2-4.2 10.8-4.2-10.8-10.8-4.2 10.8-4.2z" style="fill:var(--moon,#E2B85C)"/>
+<g fill="none" style="stroke:var(--moon,#E2B85C)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M124 92h52l16 20-42 52-42-52z"/><path d="M108 112h84M136 92l-8 20 22 52 22-52-8-20"/></g>
+</symbol></svg>
   <!-- Connexion -->
   <div id="login" class="login" hidden>
     <div class="login-art">
       <div class="emblem">
-        <svg class="mark on-dark" viewBox="0 0 300 300" aria-hidden="true"><use href="#gazelle"/></svg>
-        <span class="logotype" dir="ltr"><b>LEGHZALA</b><i>BIJOUX</i></span>
-        <div class="ar" lang="ar">الغزالة للمجوهرات</div>
+        <svg class="mark on-dark" viewBox="0 0 300 240" aria-hidden="true"><use href="#lune"/></svg>
+        <span class="logotype" dir="ltr"><b>LALUNA</b><i>BIJOUX</i></span>
+        <div class="ar" lang="ar">لالونا للمجوهرات</div>
       </div>
     </div>
     <div class="login-side">
       <form id="login-form" class="login-box">
-        <div class="brand"><svg class="mark" viewBox="0 0 300 300" aria-hidden="true"><use href="#gazelle"/></svg><span class="logotype" dir="ltr"><b>LEGHZALA</b><i>BIJOUX</i></span> <small>Admin</small></div>
+        <div class="brand"><svg class="mark" viewBox="0 0 300 240" aria-hidden="true"><use href="#lune"/></svg><span class="logotype" dir="ltr"><b>LALUNA</b><i>BIJOUX</i></span> <small>Admin</small></div>
         <h1>Bon retour <em>parmi nous</em>.</h1>
         <p class="sub">Connectez-vous pour gérer votre boutique.</p>
         <label>Nom d'utilisateur<input name="username" autocomplete="username" required></label>
@@ -43,8 +40,8 @@
   <!-- Application -->
   <div id="app" class="app" hidden>
     <aside class="side">
-      <div class="watermark" aria-hidden="true">الغزالة</div>
-      <div class="brand"><svg class="mark on-dark" viewBox="0 0 300 300" aria-hidden="true"><use href="#gazelle"/></svg><span class="logotype" dir="ltr"><b>LEGHZALA</b><i>BIJOUX</i></span></div>
+      <div class="watermark" aria-hidden="true">لالونا</div>
+      <div class="brand"><svg class="mark on-dark" viewBox="0 0 300 240" aria-hidden="true"><use href="#lune"/></svg><span class="logotype" dir="ltr"><b>LALUNA</b><i>BIJOUX</i></span></div>
       <nav id="menu">
         <span class="nav-ind" id="nav-ind"></span>
         <a data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tableau de bord</a>

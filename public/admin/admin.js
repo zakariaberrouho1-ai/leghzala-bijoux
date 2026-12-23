@@ -1,9 +1,9 @@
-// Leghzala Bijoux — Panneau d'administration
+// Laluna Bijoux — Panneau d'administration
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => Number(n || 0).toLocaleString('fr-MA').replace(/ | /g, ' ') + ' DH';
 const date = (d) => new Date(d).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-const MARK = '<svg class="thumb mk" viewBox="0 0 300 300" aria-hidden="true"><use href="#gazelle"/></svg>';
+const MARK = '<svg class="thumb mk" viewBox="0 0 300 240" aria-hidden="true"><use href="#lune"/></svg>';
 const thumb = (u) => (u ? `<img class="thumb" src="${esc(u)}" alt="">` : MARK);
 const STATUSES = ['nouvelle', 'confirmée', 'expédiée', 'livrée', 'annulée'];
 
@@ -211,7 +211,7 @@ function openOrder(o) {
         </div>
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
           <a class="btn sm" href="tel:${esc(o.customer.phone)}">📞 Appeler</a>
-          <a class="btn sm" target="_blank" href="https://wa.me/${waPhone(o.customer.phone)}?text=${encodeURIComponent(`Bonjour ${o.customer.name}, nous vous contactons au sujet de votre commande ${o.number} (${money(o.total)}) chez Leghzala Bijoux.`)}">💬 WhatsApp</a>
+          <a class="btn sm" target="_blank" href="https://wa.me/${waPhone(o.customer.phone)}?text=${encodeURIComponent(`Bonjour ${o.customer.name}, nous vous contactons au sujet de votre commande ${o.number} (${money(o.total)}) chez Laluna Bijoux.`)}">💬 WhatsApp</a>
         </div>
       </div>
       <div>
@@ -264,7 +264,7 @@ views.orders = async () => {
     const csv = '﻿' + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = 'commandes-leghzala.csv'; a.click();
+    a.download = 'commandes-laluna.csv'; a.click();
   };
 };
 

@@ -2,11 +2,9 @@
 // Modifiez les textes dans carte.html (zones « à compléter ») puis relancez.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const D = __dirname, LOGO = path.join(D, '..', 'logo', 'svg');
-const strip = (s) => s.replace(/<rect width="800" height="800"[^>]*\/>/, '');
-const vert = strip(fs.readFileSync(path.join(LOGO, 'leghzala-logo-vertical-sombre.svg'), 'utf8'))
-  .replace(/width="800" height="800" viewBox="0 0 800 800"/, 'viewBox="210 115 380 510" class="lv"');
-const hor = fs.readFileSync(path.join(LOGO, 'leghzala-logo-horizontal.svg'), 'utf8')
-  .replace(/width="520" height="180"/, 'class="lh"');
+const load = (f, cls) => fs.readFileSync(path.join(LOGO, f), 'utf8').replace(/ width="\d+" height="\d+"/, ` class="${cls}"`);
+const vert = load('laluna-vertical-sur-fonce.svg', 'lv');
+const hor = load('laluna-horizontal.svg', 'lh');
 const html = fs.readFileSync(path.join(D, 'carte.html'), 'utf8').replace('<!--LOGO_VERTICAL-->', vert).replace('<!--LOGO_HORIZONTAL-->', hor);
 (async () => {
   const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 4 });

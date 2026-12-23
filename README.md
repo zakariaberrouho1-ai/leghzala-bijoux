@@ -1,4 +1,4 @@
-# Leghzala Bijoux — الغزالة للمجوهرات
+# Laluna Bijoux — لالونا للمجوهرات
 
 Site e-commerce bilingue (français / العربية) + panneau d'administration + fichiers du logo.
 
@@ -41,7 +41,7 @@ Avant la mise en ligne, supprimez `public/img/demo/` et `seed-demo.js` si vous n
 ## Travailler en équipe sur un PC (sans hébergement)
 
 1. Installer Node.js (https://nodejs.org) sur le PC qui sert de « serveur ».
-2. Double-cliquer `Demarrer-Leghzala.bat` (Windows) ou `demarrer-leghzala.command` (Mac).
+2. Double-cliquer `Demarrer-Laluna.bat` (Windows) ou `demarrer-laluna.command` (Mac).
 3. La fenêtre affiche l'adresse « Même Wi-Fi » (ex. `http://192.168.1.20:3000/admin`) :
    l'équipe l'ouvre depuis son téléphone ou PC connecté au **même Wi-Fi**.
 4. Le PC doit rester allumé et la fenêtre ouverte. Autoriser Node.js si le pare-feu le demande.
@@ -51,7 +51,7 @@ Les données restent dans `data/db.json` et les photos dans `public/uploads/` : 
 ## Admin
 
 - Utilisateur : `admin`
-- Mot de passe : `leghzala2026`
+- Mot de passe : `laluna2026`
 
 **Changez le mot de passe dès la première connexion** (Paramètres → Compte administrateur).
 
@@ -87,19 +87,20 @@ Aucune adresse, aucun prix, aucun produit n'a été inventé :
 
 ## Logo (`logo/`)
 
+Emblème : un croissant de lune qui berce un diamant, avec une petite étoile.
+
 | Fichier | Usage |
 |---|---|
-| `leghzala-symbole` | Symbole seul, fond clair |
-| `leghzala-symbole-sur-fond-sombre` | Symbole seul, fond bordeaux |
-| `leghzala-logo-vertical-clair` | Logo complet, fond blush |
-| `leghzala-logo-vertical-sombre` | Logo complet, fond bordeaux |
-| `leghzala-logo-vertical-transparent` | Logo complet, fond transparent (sur fond clair) |
-| `leghzala-logo-horizontal` / `-sombre` | En-tête, signature e-mail, carte de visite |
-| `leghzala-icone-app` | Icône d'application / favicon |
-| `leghzala-photo-profil` | Photo de profil Instagram / WhatsApp |
+| `laluna-embleme-or` / `-minuit` | Emblème seul (or ou bleu minuit), fond transparent |
+| `laluna-vertical` | Logo complet, sur fond clair |
+| `laluna-vertical-sur-fonce` | Logo complet, sur fond foncé (fond transparent) |
+| `laluna-vertical-nuit` | Logo complet avec fond bleu minuit |
+| `laluna-horizontal` / `-sur-fonce` | En-tête, signature e-mail, carte de visite |
+| `laluna-icone` | Icône d'application, favicon, photo de profil Instagram / WhatsApp |
 
-- Les **PNG** sont prêts à l'emploi (haute résolution, polices incluses).
-- Les **SVG** avec texte utilisent les polices **Inter** et **Readex Pro** (Google Fonts) : installez-les avant d'ouvrir les SVG dans Illustrator / Figma, ou utilisez les PNG.
+- `laluna-planche.png` : planche du logo et de la palette. `palette.json` : les codes couleur.
+- `10-concepts/` : les 10 pistes de logo proposées (le n° 01 a été retenu).
+- Les **SVG** n'ont pas besoin de police : le texte est déjà converti en tracés. Les **PNG** sont en haute résolution.
 - Règles : ne pas déformer, ne pas recolorer, ne pas ajouter d'ombre au logo.
 
 ## Carte de visite (`carte-visite/`)
@@ -115,19 +116,19 @@ Aucune adresse, aucun prix, aucun produit n'a été inventé :
   Playwright est nécessaire pour cette commande.
 - Le logo vient tel quel de `logo/svg` : il n'est ni déformé ni recoloré, et n'a pas d'ombre.
 
-## Couleurs
+## Couleurs — palette « Nuit de lune »
 
 | Nom | Code |
 |---|---|
-| Bordeaux | `#4A1626` |
-| Blush | `#F6EAE6` |
-| Or rose | `#D9A08B` |
-| Prune noire | `#2A1419` |
-| Mauve gris | `#9A7F84` |
-| Rose pâle | `#D8BFC4` |
-| Sable rosé | `#EFE3DF` |
+| Minuit | `#12172E` |
+| Indigo royal | `#2E3270` |
+| Or de lune | `#E2B85C` |
+| Lilas brume | `#B8A6D9` |
+| Perle | `#F6F1E7` |
 
-Typographies : Inter (300/400/500/600) et Readex Pro (300/400/500).
+Pour les petits textes dorés sur fond clair, le site utilise un or plus foncé (`#8A6417`) pour rester lisible.
+
+Typographies : Cinzel pour le nom « LALUNA », Inter (300/400/500/600) pour le texte, Readex Pro pour l'arabe.
 
 ## Mise en ligne
 
@@ -180,14 +181,14 @@ NODE_ENV=production SITE_URL=https://votre-domaine.ma ADMIN_PATH=votre-adresse-s
 1. ثبّت Node.js، من بعد: `npm install` و `npm start`.
 2. باش تجرب بالتصاور والمنتوجات ديال التجربة: `npm run demo`.
 3. الموقع: http://localhost:3000 — الأدمين: http://localhost:3000/admin
-4. الدخول: `admin` / `leghzala2026` — بدّل كلمة السر من «Paramètres».
+4. الدخول: `admin` / `laluna2026` — بدّل كلمة السر من «Paramètres».
 5. زيد المنتوجات من «Produits» (السمية بالفرنسية والعربية، الثمن، الصور، «Nouveautés»).
 6. عمّر WhatsApp والعنوان وثمن التوصيل من «Paramètres».
 7. اللوغو كاين ف `logo/png` (واجد للاستعمال) و `logo/svg`.
 
 ## Aperçu sans serveur
 
-`node preview/build.js` crée `preview/dist/` : une version de démonstration qui marche sans Node.js. Le site et l'admin y partagent les mêmes données (enregistrées dans le navigateur). Admin de démo : `admin` / `leghzala2026`.
+`node preview/build.js` crée `preview/dist/` : une version de démonstration qui marche sans Node.js. Le site et l'admin y partagent les mêmes données (enregistrées dans le navigateur). Admin de démo : `admin` / `laluna2026`.
 
 Il crée aussi deux aperçus séparés :
 

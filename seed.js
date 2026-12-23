@@ -6,7 +6,7 @@ const crypto = require('crypto');
 module.exports = function seed() {
   return {
     sessionSecret: crypto.randomBytes(24).toString('hex'),
-    admin: { username: 'admin', passwordHash: bcrypt.hashSync('leghzala2026', 10) },
+    admin: { username: 'admin', passwordHash: bcrypt.hashSync('laluna2026', 10) },
     settings: {
       announcement: '',
       announcementAr: '',
@@ -20,8 +20,8 @@ module.exports = function seed() {
         { title: 'Façonnage', titleAr: 'التشكيل', text: 'La pièce prend forme, à la main.', textAr: 'تتشكّل القطعة باليد.' },
         { title: 'Finition', titleAr: 'اللمسة الأخيرة', text: 'Polissage et contrôle, détail après détail.', textAr: 'صقل ومراقبة، تفصيلًا بتفصيل.' },
       ],
-      aboutText1: 'Une tête de gazelle réduite à l’essentiel : un diamant pour le visage, deux cornes en lyre, deux oreilles. Un emblème calme et précieux.',
-      aboutText1Ar: 'رأس غزالة مختزل إلى جوهره: ماسة للوجه، وقرنان على شكل قيثارة، وأذنان. شعار هادئ وثمين.',
+      aboutText1: 'Un croissant de lune qui berce un diamant, avec une petite étoile : la lune veille sur le bijou. Un emblème calme et précieux.',
+      aboutText1Ar: 'هلال يحتضن ماسة، مع نجمة صغيرة: القمر يحرس الجوهرة. شعار هادئ وثمين.',
       aboutText2: 'Texte provisoire — l’histoire de la maison, ses origines et ses valeurs seront racontées ici.',
       aboutText2Ar: 'نص مؤقت — ستُروى هنا قصة الدار وأصولها وقيمها.',
       aboutImage: '',

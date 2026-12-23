@@ -10,7 +10,7 @@ fs.renameSync(path.join(OUT, 'admin', 'index.html'), path.join(OUT, 'admin.html'
 const seed = require(path.join(ROOT, 'seed-demo.js'))(); // produits fictifs pour tester
 delete seed.admin.passwordHash;
 delete seed.sessionSecret;
-seed.admin.password = 'leghzala2026';
+seed.admin.password = 'laluna2026';
 fs.writeFileSync(path.join(OUT, 'seed.js'), 'window.LGZ_SEED = ' + JSON.stringify(seed).replace(/"\/img\//g, '"img/') + ';');
 fs.copyFileSync(path.join(__dirname, 'mock.js'), path.join(OUT, 'mock.js'));
 
@@ -22,7 +22,7 @@ const fixLinks = (s) => s
   .replace(/href="\/"/g, 'href="index.html"')
   .replace(/<a href="\/\$\{h\}"/g, '<a href="${h}"');
 
-const bar = `<a href="admin.html" style="position:fixed;left:16px;bottom:16px;z-index:300;background:#4A1626;color:#F6EAE6;font:500 12px Inter,sans-serif;padding:11px 16px;border-radius:30px;text-decoration:none;box-shadow:0 8px 24px rgba(74,22,38,.3)">Aperçu · Ouvrir l'admin →</a>`;
+const bar = `<a href="admin.html" style="position:fixed;left:16px;bottom:16px;z-index:300;background:#12172E;color:#F6F1E7;font:500 12px Inter,sans-serif;padding:11px 16px;border-radius:30px;text-decoration:none;box-shadow:0 8px 24px rgba(18,23,46,.3)">Aperçu · Ouvrir l'admin →</a>`;
 const scripts = '<script src="seed.js"></script><script src="mock.js"></script>';
 for (const f of fs.readdirSync(OUT)) {
   if (!f.endsWith('.html')) continue;
@@ -32,8 +32,8 @@ for (const f of fs.readdirSync(OUT)) {
        .replace('<script src="admin/admin.js"></script>', scripts + '<script src="admin/admin.js"></script>');
   if (f === 'index.html') s = s.replace('<head>', `<head>\n<script>if (location.hash === '#admin') location.replace('admin.html');</script>`);
   if (f === 'admin.html') {
-    s = s.replace('<button class="btn primary">Se connecter</button>', '<p style="font-size:12px;color:#9A7F84">Aperçu : admin / leghzala2026</p><button class="btn primary">Se connecter</button>')
-         .replace('<button id="logout">Déconnexion</button>', '<button id="logout">Déconnexion</button><button onclick="LGZ_DEMO_RESET()" style="text-align:left;color:#D8BFC4">Réinitialiser la démo</button>');
+    s = s.replace('<button class="btn primary">Se connecter</button>', '<p style="font-size:12px;color:#62668A">Aperçu : admin / laluna2026</p><button class="btn primary">Se connecter</button>')
+         .replace('<button id="logout">Déconnexion</button>', '<button id="logout">Déconnexion</button><button onclick="LGZ_DEMO_RESET()" style="text-align:left;color:#B8A6D9">Réinitialiser la démo</button>');
   } else s = s.replace('</body>', bar + '\n</body>');
   fs.writeFileSync(p, s);
 }

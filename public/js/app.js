@@ -1,4 +1,4 @@
-/* Leghzala Bijoux — script commun à toutes les pages (FR / AR + RTL). */
+/* Laluna Bijoux — script commun à toutes les pages (FR / AR + RTL). */
 (() => {
   const T = {
     fr: {
@@ -10,7 +10,7 @@
       new_l: 'Nouveautés', new_t: 'Bientôt dans l’écrin.', new_s: 'Les prochaines créations seront présentées ici.', new_s2: 'Les dernières pièces arrivées dans l’écrin.', new_b: 'Voir la boutique',
       news_ph: 'Nouvelle pièce', news_ph2: 'Photo et prix à venir', soon: 'Bientôt', is_new: 'Nouveau',
       craft_l: 'Savoir-faire', craft_t: 'Le geste juste, à chaque étape.', craft_s: 'Texte provisoire — les étapes de fabrication seront détaillées ici.',
-      about_l: 'À propos', about_t: 'Leghzala, la gazelle-bijou.',
+      about_l: 'À propos', about_t: 'Laluna, la lune-bijou.',
       ig_t: 'Suivez-nous.', ig_b: 'Voir le compte', ig_soon: 'Compte Instagram à venir.',
       ct_l: 'Contact', ct_t: 'Une question, une commande ?', ct_s: 'Écrivez-nous, nous vous répondons avec plaisir.',
       ct_addr: 'Adresse', ct_hours: 'Horaires', ct_phone: 'Téléphone', tbc: 'À venir',
@@ -32,10 +32,10 @@
       view_cart: 'Voir le panier', free_left: (m) => `Plus que ${m} pour la livraison offerte`, free_ok: 'La livraison est offerte.',
       sort: 'Trier', sort_new: 'Nouveautés d’abord', sort_asc: 'Prix croissant', sort_desc: 'Prix décroissant', sort_name: 'Nom (A → Z)',
       reset: 'Effacer les filtres', low_stock: (n) => `Plus que ${n} en stock`, ask_wa: 'Une question ? Écrivez-nous sur WhatsApp',
-      wa_product: (n, u) => `Bonjour Leghzala Bijoux, je suis intéressée par « ${n} » : ${u}`,
+      wa_product: (n, u) => `Bonjour Laluna Bijoux, je suis intéressée par « ${n} » : ${u}`,
       reassure: ['Paiement à la livraison, en espèces', 'Commande confirmée par téléphone avant l’envoi'],
       req: 'Champ obligatoire', phone_err: 'Numéro invalide (ex : 06 12 34 56 78)', email_err: 'Adresse e-mail invalide',
-      wa_confirm: 'Confirmer sur WhatsApp', wa_order: (n, tot) => `Bonjour Leghzala Bijoux, je confirme ma commande ${n} (${tot}).`,
+      wa_confirm: 'Confirmer sur WhatsApp', wa_order: (n, tot) => `Bonjour Laluna Bijoux, je confirme ma commande ${n} (${tot}).`,
       edit_cart: 'Modifier le panier', skip: 'Aller au contenu', photo: (i, n) => `Photo ${i} sur ${n}`, add_short: 'Ajouter',
       legal: 'Textes et visuels provisoires.', copy: 'Tous droits réservés.', lang: 'العربية', cur: 'DH', error: 'Une erreur est survenue. Réessayez.',
     },
@@ -48,7 +48,7 @@
       new_l: 'الجديد', new_t: 'قريبًا في العلبة.', new_s: 'ستُعرض إبداعاتنا القادمة هنا.', new_s2: 'آخر القطع التي وصلت.', new_b: 'زيارة المتجر',
       news_ph: 'قطعة جديدة', news_ph2: 'الصورة والسعر قريبًا', soon: 'قريبًا', is_new: 'جديد',
       craft_l: 'الصنعة', craft_t: 'الحركة الدقيقة في كل مرحلة.', craft_s: 'نص مؤقت — ستُفصَّل مراحل الصنع هنا.',
-      about_l: 'من نحن', about_t: 'الغزالة، جوهرة على هيئة غزالة.',
+      about_l: 'من نحن', about_t: 'لالونا، قمر يحرس جوهرة.',
       ig_t: 'تابعونا.', ig_b: 'زيارة الحساب', ig_soon: 'حساب إنستغرام قريبًا.',
       ct_l: 'اتصل بنا', ct_t: 'سؤال أو طلب؟', ct_s: 'راسلينا، يسعدنا الرد عليكِ.',
       ct_addr: 'العنوان', ct_hours: 'أوقات العمل', ct_phone: 'الهاتف', tbc: 'قريبًا',
@@ -70,10 +70,10 @@
       view_cart: 'عرض السلة', free_left: (m) => `باقي ${m} للحصول على توصيل مجاني`, free_ok: 'التوصيل مجاني.',
       sort: 'ترتيب', sort_new: 'الجديد أولًا', sort_asc: 'السعر: من الأقل', sort_desc: 'السعر: من الأعلى', sort_name: 'الاسم',
       reset: 'مسح الفلاتر', low_stock: (n) => `بقيت ${n} فقط`, ask_wa: 'عندكِ سؤال؟ راسلينا على واتساب',
-      wa_product: (n, u) => `مرحبًا الغزالة للمجوهرات، أنا مهتمة بـ «${n}»: ${u}`,
+      wa_product: (n, u) => `مرحبًا لالونا للمجوهرات، أنا مهتمة بـ «${n}»: ${u}`,
       reassure: ['الدفع نقدًا عند الاستلام', 'نتصل بكِ لتأكيد الطلب قبل الإرسال'],
       req: 'خانة إلزامية', phone_err: 'رقم غير صحيح (مثال: 0612345678)', email_err: 'بريد إلكتروني غير صحيح',
-      wa_confirm: 'تأكيد عبر واتساب', wa_order: (n, tot) => `مرحبًا الغزالة للمجوهرات، أؤكد طلبي ${n} (${tot}).`,
+      wa_confirm: 'تأكيد عبر واتساب', wa_order: (n, tot) => `مرحبًا لالونا للمجوهرات، أؤكد طلبي ${n} (${tot}).`,
       edit_cart: 'تعديل السلة', skip: 'الانتقال إلى المحتوى', photo: (i, n) => `الصورة ${i} من ${n}`, add_short: 'أضيفي',
       legal: 'النصوص والصور مؤقتة.', copy: 'جميع الحقوق محفوظة.', lang: 'Français', cur: 'درهم', error: 'حدث خطأ. حاولي مرة أخرى.',
     },
@@ -91,16 +91,13 @@
   const money = (n) => `${Number(n || 0).toLocaleString(lang === 'ar' ? 'ar-MA' : 'fr-MA', { maximumFractionDigits: 2 })} ${t('cur')}`;
 
   // ---------- Logo (géométrie fournie, non modifiée) ----------
-  const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gazelle" viewBox="0 0 300 300">
-<path d="M138 200 C104 172 88 132 104 98 C116 72 128 52 114 22" style="stroke:var(--horn)" stroke-width="14" stroke-linecap="round" fill="none"/>
-<path d="M162 200 C196 172 212 132 196 98 C184 72 172 52 186 22" style="stroke:var(--horn)" stroke-width="14" stroke-linecap="round" fill="none"/>
-<ellipse cx="104" cy="194" rx="7.5" ry="22" transform="rotate(-60 104 194)" style="fill:var(--horn)"/>
-<ellipse cx="196" cy="194" rx="7.5" ry="22" transform="rotate(60 196 194)" style="fill:var(--horn)"/>
-<polygon points="123.96,200 176.04,200 192,216.8 150,267.2 108,216.8" fill="#D9A08B"/>
-<g style="stroke:var(--facet)" stroke-width="2.52" stroke-linecap="round"><line x1="108" y1="216.8" x2="192" y2="216.8"/><line x1="123.96" y1="200" x2="138.28" y2="216.8"/><line x1="176.04" y1="200" x2="161.72" y2="216.8"/><line x1="138.28" y1="216.8" x2="150" y2="267.2"/><line x1="161.72" y1="216.8" x2="150" y2="267.2"/></g>
+  const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lune" viewBox="0 0 300 240">
+<path d="M28 14C28 140 86 226 150 226S272 140 272 14C258 128 212 194 150 194S42 128 28 14Z" style="fill:var(--moon,#E2B85C)"/>
+<path d="M232 22l4.2 10.8 10.8 4.2-10.8 4.2-4.2 10.8-4.2-10.8-10.8-4.2 10.8-4.2z" style="fill:var(--moon,#E2B85C)"/>
+<g fill="none" style="stroke:var(--moon,#E2B85C)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M124 92h52l16 20-42 52-42-52z"/><path d="M108 112h84M136 92l-8 20 22 52 22-52-8-20"/></g>
 </symbol></svg>`;
-  const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 300 300" aria-hidden="true"><use href="#gazelle"/></svg>`;
-  const logotype = '<span class="logotype" dir="ltr"><b>LEGHZALA</b><i>BIJOUX</i></span>';
+  const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 300 240" aria-hidden="true"><use href="#lune"/></svg>`;
+  const logotype = '<span class="logotype" dir="ltr"><b>LALUNA</b><i>BIJOUX</i></span>';
   const ICONS = {
     ring: '<circle cx="50" cy="60" r="24"/><path d="M42 36 50 26 58 36 50 42z"/>',
     necklace: '<path d="M18 18c4 30 18 48 32 52 14-4 28-22 32-52"/><path d="M50 70c6 4 7 12 0 18-7-6-6-14 0-18z"/>',
@@ -162,7 +159,7 @@
       <div class="announce" id="announce" hidden></div>
       <header class="top">
         <div class="wrap bar">
-          <a href="/" class="lockup" dir="ltr" aria-label="Leghzala Bijoux">${mark()}${logotype}</a>
+          <a href="/" class="lockup" dir="ltr" aria-label="Laluna Bijoux">${mark()}${logotype}</a>
           <nav class="menu" aria-label="Menu">${navLinks()}</nav>
           <div class="tools">
             <button class="lang" id="lang" type="button" aria-label="Langue / اللغة"><span lang="${lang === 'fr' ? 'ar' : 'fr'}">${t('lang')}</span></button>
@@ -175,10 +172,10 @@
     $('#site-footer').innerHTML = `
       <footer class="foot-wrap"><div class="wrap">
         <div class="foot">
-          <div class="lockup" dir="ltr">${mark('on-dark')}<div>${logotype}<span class="arname" lang="ar" style="display:block;margin-top:8px;color:var(--rose);font-size:15px">الغزالة للمجوهرات</span></div></div>
+          <div class="lockup" dir="ltr">${mark('on-dark')}<div>${logotype}<span class="arname" lang="ar" style="display:block;margin-top:8px;color:var(--rose);font-size:15px">لالونا للمجوهرات</span></div></div>
           <nav aria-label="Footer">${navLinks()}</nav>
         </div>
-        <div class="legal"><span>© ${new Date().getFullYear()} Leghzala Bijoux — ${t('copy')}</span><span>${t('legal')}</span></div>
+        <div class="legal"><span>© ${new Date().getFullYear()} Laluna Bijoux — ${t('copy')}</span><span>${t('legal')}</span></div>
       </div></footer>
       <a class="wa wa-link" href="/index.html#contact" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="${WA_PATH}"/></svg></a>
       <div class="overlay" id="overlay"></div>

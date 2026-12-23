@@ -2,7 +2,7 @@
 # Render demande ensuite les valeurs marquées « sync: false ». Ne les écrivez jamais dans ce fichier.
 services:
   - type: web
-    name: leghzala-bijoux
+    name: laluna-bijoux
     runtime: node
     plan: free
     region: frankfurt

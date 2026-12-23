@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta name="theme-color" content="#4A1626">
+<meta name="theme-color" content="#12172E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&family=Cinzel:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/style.css">
-<title>Leghzala Bijoux</title>
-<meta name="description" content="Leghzala Bijoux, bijouterie marocaine.">
+<title>Laluna Bijoux</title>
+<meta name="description" content="Laluna Bijoux, bijouterie marocaine.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Leghzala Bijoux">
-<meta property="og:title" content="Leghzala Bijoux">
-<meta property="og:description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:site_name" content="Laluna Bijoux">
+<meta property="og:title" content="Laluna Bijoux">
+<meta property="og:description" content="Laluna Bijoux — bijoux faits avec soin. لالونا للمجوهرات.">
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,14 +37,14 @@ LGZ.pages.product = async () => {
   const { settings = {} } = await LGZ.site().catch(() => ({}));
   const p = data.product, imgs = p.images || [], name = L(p, 'name');
   LGZ.PROD[p.id] = p;
-  document.title = `${name} — Leghzala Bijoux`;
+  document.title = `${name} — Laluna Bijoux`;
   const desc = L(p, 'description');
   const md = document.querySelector('meta[name=description]'); if (md && desc) md.content = desc.slice(0, 160);
   const catName = p.category ? L(p.category, 'name') : '';
   // Les montres ont leur propre ambiance (style « nuit », voir montres.html)
   if (p.category && p.category.slug === 'montres') {
     document.body.classList.add('nuit');
-    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#0E0A0C';
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#090C1A';
   }
   const wa = (settings.whatsapp || '').replace(/\D/g, '');
   const ok = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';

@@ -1,7 +1,7 @@
 // Mode aperçu : simule l'API du serveur dans le navigateur (données dans localStorage).
 // Le site et l'admin partagent ces données : ce qui est ajouté dans l'admin apparaît sur le site.
 (function () {
-  const KEY = 'lgz_demo_db_v6';
+  const KEY = 'lgz_demo_db_v7';
   const seed = window.LGZ_SEED;
   let db;
   try { db = JSON.parse(localStorage.getItem(KEY)) || null; } catch { db = null; }
@@ -89,7 +89,7 @@
       throw new E(401, 'Identifiants incorrects');
     }
     if (path === '/api/admin/logout') { setAdmin(false); return { ok: true }; }
-    if (path === '/api/admin/me') return { admin: !!isAdmin(), username: db.admin.username, defaultPassword: !!isAdmin() && db.admin.password === 'leghzala2026' };
+    if (path === '/api/admin/me') return { admin: !!isAdmin(), username: db.admin.username, defaultPassword: !!isAdmin() && db.admin.password === 'laluna2026' };
     if (!path.startsWith('/api/admin/')) throw new E(404, 'Introuvable');
     if (!isAdmin()) throw new E(401, 'Non autorisé');
     const [res, id] = path.slice(11).split('/');

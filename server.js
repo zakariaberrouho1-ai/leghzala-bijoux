@@ -1,4 +1,4 @@
-// Leghzala Bijoux — serveur (site public + API + panneau d'administration)
+// Laluna Bijoux — serveur (site public + API + panneau d'administration)
 const express = require('express');
 const session = require('express-session');
 const multer = require('multer');
@@ -43,7 +43,7 @@ async function connectMongo() {
   const { MongoClient } = require('mongodb');
   const client = new MongoClient(MONGO_URI, { serverSelectionTimeoutMS: 15000 });
   await client.connect();
-  mongoCol = client.db(process.env.MONGODB_DB || 'leghzala').collection('store');
+  mongoCol = client.db(process.env.MONGODB_DB || 'laluna').collection('store');
   let doc = await mongoCol.findOne({ _id: 'db' });
   if (!doc) {
     // première mise en ligne : reprend data/db.json s'il existe, sinon base vide
@@ -278,7 +278,7 @@ app.post('/api/admin/logout', (req, res) => req.session.destroy(() => res.json({
 app.get('/api/admin/me', (req, res) => {
   const admin = !!(req.session && req.session.admin);
   // prévient l'admin tant que le mot de passe d'origine n'a pas été changé
-  res.json({ admin, username: db.admin.username, defaultPassword: admin && bcrypt.compareSync('leghzala2026', db.admin.passwordHash) });
+  res.json({ admin, username: db.admin.username, defaultPassword: admin && bcrypt.compareSync('laluna2026', db.admin.passwordHash) });
 });
 
 app.get('/api/admin/stats', requireAuth, (req, res) => {
@@ -315,7 +315,7 @@ app.post('/api/admin/upload', requireAuth, upload.array('images', 8), async (req
   if (!CLD) return res.json({ urls: (req.files || []).map((f) => '/uploads/' + f.filename) });
   try {
     const urls = [];
-    for (const f of req.files || []) urls.push(cldUrl((await cldCall('upload', { folder: 'leghzala' }, f)).secure_url));
+    for (const f of req.files || []) urls.push(cldUrl((await cldCall('upload', { folder: 'laluna' }, f)).secure_url));
     res.json({ urls });
   } catch (e) {
     console.error('  ✗ Cloudinary :', e.message);
@@ -572,7 +572,7 @@ app.use((req, res) => res.status(404).sendFile(path.join(ROOT, 'public', '404.ht
     }
   }
   app.listen(PORT, () => {
-    console.log(`\n  Leghzala Bijoux${DEMO ? ' (DÉMO)' : ''} → http://localhost:${PORT}`);
+    console.log(`\n  Laluna Bijoux${DEMO ? ' (DÉMO)' : ''} → http://localhost:${PORT}`);
     console.log(`  Admin            → http://localhost:${PORT}${ADMIN}`);
     const lan = Object.values(require('os').networkInterfaces()).flat()
       .filter(n => n && n.family === 'IPv4' && !n.internal).map(n => n.address);

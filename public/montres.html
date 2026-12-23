@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta name="theme-color" content="#0E0A0C">
+<meta name="theme-color" content="#090C1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&family=Cinzel:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/style.css">
-<title>Montres — Leghzala Bijoux</title>
-<meta name="description" content="Les montres Leghzala Bijoux. ساعات الغزالة للمجوهرات.">
+<title>Montres — Laluna Bijoux</title>
+<meta name="description" content="Les montres Laluna Bijoux. ساعات لالونا للمجوهرات.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Leghzala Bijoux">
-<meta property="og:title" content="Montres — Leghzala Bijoux">
-<meta property="og:description" content="Les montres Leghzala Bijoux. ساعات الغزالة للمجوهرات.">
+<meta property="og:site_name" content="Laluna Bijoux">
+<meta property="og:title" content="Montres — Laluna Bijoux">
+<meta property="og:description" content="Les montres Laluna Bijoux. ساعات لالونا للمجوهرات.">
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -79,7 +79,7 @@ LGZ.pages.watches = async () => {
   }
   all.forEach((p) => { PROD[p.id] = p; });
 
-  // ---- Couleur de lumière tirée de la photo (repli : bordeaux de la marque) ----
+  // ---- Couleur de lumière tirée de la photo (repli : couleur de la marque) ----
   const colors = {};
   const tint = (src) => new Promise((res) => {
     if (!src) return res(null);
@@ -102,7 +102,7 @@ LGZ.pages.watches = async () => {
     };
     im.onerror = () => res(null); im.src = src;
   });
-  const BRAND = '#4A1626';
+  const BRAND = '#12172E';
   const mats = (p) => (p.materialsInfo || []).map((m) => L(m, 'name')).join(' · ');
   const url = (p) => '/produit.html?id=' + encodeURIComponent(p.slug || p.id);
 

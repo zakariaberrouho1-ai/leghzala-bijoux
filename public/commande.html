@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta name="theme-color" content="#4A1626">
+<meta name="theme-color" content="#12172E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500&family=Cinzel:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/style.css">
-<title>Commande — Leghzala Bijoux</title>
-<meta name="description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<title>Commande — Laluna Bijoux</title>
+<meta name="description" content="Laluna Bijoux — bijoux faits avec soin. لالونا للمجوهرات.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Leghzala Bijoux">
-<meta property="og:title" content="Commande — Leghzala Bijoux">
-<meta property="og:description" content="Leghzala Bijoux — bijoux faits avec soin. الغزالة للمجوهرات.">
+<meta property="og:site_name" content="Laluna Bijoux">
+<meta property="og:title" content="Commande — Laluna Bijoux">
+<meta property="og:description" content="Laluna Bijoux — bijoux faits avec soin. لالونا للمجوهرات.">
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,7 +56,7 @@ LGZ.pages.checkout = async () => {
           <label class="field full"><span>${t('co_note')}</span><textarea name="note" maxlength="500" style="min-height:90px"></textarea></label>
         </div>
         <datalist id="cities">${CITIES.map((c) => `<option value="${c}">`).join('')}</datalist>
-        <div class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#D9A08B" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <div class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#E2B85C" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/></svg>
           <div><b style="font-weight:500">${t('co_pay')}</b><div class="muted small">${t('co_pay_s')}</div></div></div>
         <button class="btn btn-main btn-block" type="submit" style="margin-top:20px">${t('co_send')}</button>
         <p class="note" id="cnote" aria-live="polite" style="margin-top:10px"></p>
@@ -65,7 +65,7 @@ LGZ.pages.checkout = async () => {
         <h3>${t('co_sum')}</h3>
         ${lines.map((l) => `<div class="sum-line"><div class="thumb">${l.image ? `<img src="${esc(l.image)}" alt="">` : mark()}</div><span>${esc(L(l, 'name'))} <span class="muted">× ${l.qty}</span></span><span>${money(l.price * l.qty)}</span></div>`).join('')}
         <button class="link-btn" id="editcart" type="button">${t('edit_cart')}</button>
-        <hr style="border:0;border-top:1px solid #e6d3ce">
+        <hr style="border:0;border-top:1px solid #DDD8E6">
         <div class="row"><span>${t('subtotal')}</span><span>${money(sub)}</span></div>
         <div class="row"><span>${t('shipping')}</span><span>${shipLabel(ship)}</span></div>
         <div class="row total"><span>${t('total')}</span><span>${money(sub + (ship || 0))}</span></div>
