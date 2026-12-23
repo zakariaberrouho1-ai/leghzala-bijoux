@@ -48,7 +48,7 @@ module.exports = function seedDemo() {
       'Des créoles bombées, légères malgré leur volume.', 'أقراط حلقية منتفخة وخفيفة رغم حجمها.', { isNew: true }),
     P('puces-perles', 'Puces Perles', 'أقراط اللؤلؤ', 'c-boucles', 220, ['puces-perles'], 'Argent 925, perles d’eau douce',
       'Deux perles rondes, l’élégance discrète.', 'لؤلؤتان مستديرتان، أناقة هادئة.'),
-    P('parure-lune', 'Parure Lune', 'طقم القمر', 'c-parures', 890, ['parure-gazelle', 'collier-superpose'], 'Argent 925 doré',
+    P('parure-lune', 'Parure Lune', 'طقم القمر', 'c-parures', 890, ['parure-lune', 'collier-superpose'], 'Argent 925 doré',
       'Colliers superposés et créoles assortis : la parure signature.', 'قلائد متعددة وأقراط متناسقة: الطقم المميز.', { isNew: true, comparePrice: 980 }),
     P('parure-perles', 'Parure Perles', 'طقم اللؤلؤ', 'c-parures', 490, ['parure-perles', 'bracelet-perle-2'], 'Argent 925 doré, perles d’eau douce',
       'Bracelet et puces en perles d’eau douce, coffret inclus.', 'سوار وأقراط من لؤلؤ المياه العذبة، مع علبة.'),
